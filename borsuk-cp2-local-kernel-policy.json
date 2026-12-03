@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "receipt_id": "borsuk-cp2-local-pure-kernel",
+  "trust_mode": "kernel-only",
+  "attestation_class": "current-only",
+  "receipt_path": "borsuk-cp2-local-kernel-receipt.json",
+  "input_globs": [
+    "BorsukCP2Model.lean",
+    "BorsukCP2UpperBound.lean",
+    "BorsukCP2UnitaryOrbit.lean",
+    "BorsukCP2VoronoiCounterexample.lean",
+    "BorsukCP2HermitianLowerBound.lean",
+    "lean-toolchain",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "borsuk-cp2-kernel-check.py"
+  ],
+  "bind_git_head": true,
+  "kernel_contract": {
+    "trust_zero": true,
+    "endpoint_declarations": [
+      "BorsukCP2.isCompact_projectorSet",
+      "BorsukCP2.diam_projectorSet",
+      "BorsukCP2.diam_projectorSetR8",
+      "BorsukCP2.borsukNumber_projectorSetR8_eq",
+      "BorsukCP2.closedCap_diam_le",
+      "BorsukCP2.closedCap_diam_lt_sqrt_two",
+      "BorsukCP2.hasSmallCover_nine",
+      "BorsukCP2.unitaryOrbit_hasSmallCover_nine",
+      "BorsukCP2.two_eigenvalue_unitaryOrbit_hasSmallCover_iff",
+      "BorsukCP2.diam_acprkStrictVoronoiCell0",
+      "BorsukCP2.diam_acprkClosedVoronoiCell0",
+      "BorsukCP2.not_hasSmallCover_le_eight_of_borsukUlam"
+    ],
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "command": {
+    "argv": ["python", "-B", "borsuk-cp2-kernel-check.py", "--mode", "local-pure"],
+    "cwd": ".",
+    "required_output_tokens": [
+      "local_pure_zero_oai_imports=verified",
+      "audited=BorsukCP2.isCompact_projectorSet",
+      "audited=BorsukCP2.diam_projectorSet",
+      "audited=BorsukCP2.diam_projectorSetR8",
+      "audited=BorsukCP2.borsukNumber_projectorSetR8_eq",
+      "audited=BorsukCP2.closedCap_diam_le",
+      "audited=BorsukCP2.closedCap_diam_lt_sqrt_two",
+      "audited=BorsukCP2.hasSmallCover_nine",
+      "audited=BorsukCP2.unitaryOrbit_hasSmallCover_nine",
+      "audited=BorsukCP2.two_eigenvalue_unitaryOrbit_hasSmallCover_iff",
+      "audited=BorsukCP2.diam_acprkStrictVoronoiCell0",
+      "audited=BorsukCP2.diam_acprkClosedVoronoiCell0",
+      "audited=BorsukCP2.not_hasSmallCover_le_eight_of_borsukUlam",
+      "borsuk_cp2_local_pure_fresh_kernel_replay=passed"
+    ],
+    "forbidden_output_tokens": [
+      "sorryAx",
+      "uses 'sorry'",
+      "leanchecker found a problem",
+      "error:"
+    ]
+  }
+}

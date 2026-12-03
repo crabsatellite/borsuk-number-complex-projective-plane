@@ -1,0 +1,25 @@
+borsuk-number-complex-projective-plane
+Copyright (c) 2026 Alex Chengyu Li
+
+This repository contains:
+1. Original Lean 4 formalization modules (`BorsukCP2Model.lean`,
+   `BorsukCP2UpperBound.lean`, `BorsukCP2UnitaryOrbit.lean`,
+   `BorsukCP2VoronoiCounterexample.lean`, `BorsukCP2HermitianLowerBound.lean`,
+   `BorsukCP2Main.lean`) and kernel-verification scripts/policies, released
+   under the MIT License (see LICENSE).
+2. Manuscript source files (`paper.tex`, `references.bib`, and compiled PDFs),
+   released under CC BY 4.0 unless otherwise noted.
+3. Vendored upstream Borsuk-Ulam Lean 4 modules under `OAI/Geometry/Borsuk/`
+   (31 files, 149,411 bytes, listed in `oai-borsuk-upstream-manifest.json`),
+   reproduced unmodified from `openai/math` at commit
+   `3344da59991ed94f9ba711217b29c1d760badfa6`:
+   https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk
+   Released under the Apache License, Version 2.0:
+   https://www.apache.org/licenses/LICENSE-2.0
+
+This product depends on (without bundling) Lean 4
+(https://github.com/leanprover/lean4, Apache-2.0) and mathlib4
+(https://github.com/leanprover-community/mathlib4, Apache-2.0) along with its
+standard Lake dependency set pinned in `lake-manifest.json` (`batteries`, `aesop`,
+`Qq`, `proofwidgets`, `importGraph`, `LeanSearchClient`, `plausible` under
+Apache-2.0; `Cli` under MIT).

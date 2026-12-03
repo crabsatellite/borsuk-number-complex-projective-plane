@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "receipt_id": "borsuk-cp2-full-kernel",
+  "trust_mode": "kernel-only",
+  "attestation_class": "current-only",
+  "receipt_path": "borsuk-cp2-full-kernel-receipt.json",
+  "input_globs": [
+    "BorsukCP2Model.lean",
+    "BorsukCP2UpperBound.lean",
+    "BorsukCP2UnitaryOrbit.lean",
+    "BorsukCP2VoronoiCounterexample.lean",
+    "BorsukCP2HermitianLowerBound.lean",
+    "BorsukCP2Main.lean",
+    "OAI/Geometry/Borsuk/**/*.lean",
+    "oai-borsuk-upstream-manifest.json",
+    "lean-toolchain",
+    "lakefile.toml",
+    "lake-manifest.json",
+    "borsuk-cp2-kernel-check.py"
+  ],
+  "bind_git_head": true,
+  "kernel_contract": {
+    "trust_zero": true,
+    "endpoint_declarations": [
+      "BorsukCP2.borsuk_ulam_nine_eight",
+      "BorsukCP2.projectorSet_compact_and_diam",
+      "BorsukCP2.upper_bound_nine_explicit_caps",
+      "BorsukCP2.lower_bound_no_eight_cover",
+      "BorsukCP2.borsukNumber_projectorSet_eq_nine",
+      "BorsukCP2.euclidean_eight_projectorSet_borsukNumber_eq_nine",
+      "BorsukCP2.fixed_spectrum_unitaryOrbit_hasSmallCover_nine",
+      "BorsukCP2.two_eigenvalue_unitaryOrbit_borsukNumber_eq_nine",
+      "BorsukCP2.acprk_voronoi_cell_diam_eq_sqrt_two"
+    ],
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "command": {
+    "argv": ["python", "-B", "borsuk-cp2-kernel-check.py", "--mode", "full-kernel"],
+    "cwd": ".",
+    "required_output_tokens": [
+      "oai_upstream_manifest_verified=31",
+      "audited=BorsukCP2.borsuk_ulam_nine_eight",
+      "audited=BorsukCP2.projectorSet_compact_and_diam",
+      "audited=BorsukCP2.upper_bound_nine_explicit_caps",
+      "audited=BorsukCP2.lower_bound_no_eight_cover",
+      "audited=BorsukCP2.borsukNumber_projectorSet_eq_nine",
+      "audited=BorsukCP2.euclidean_eight_projectorSet_borsukNumber_eq_nine",
+      "audited=BorsukCP2.fixed_spectrum_unitaryOrbit_hasSmallCover_nine",
+      "audited=BorsukCP2.two_eigenvalue_unitaryOrbit_borsukNumber_eq_nine",
+      "audited=BorsukCP2.acprk_voronoi_cell_diam_eq_sqrt_two",
+      "borsuk_cp2_full_fresh_kernel_replay=passed"
+    ],
+    "forbidden_output_tokens": [
+      "sorryAx",
+      "uses 'sorry'",
+      "leanchecker found a problem",
+      "error:"
+    ]
+  }
+}

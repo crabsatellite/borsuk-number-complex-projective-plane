@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "upstream_repo": "openai/math",
+  "upstream_commit": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "upstream_license": "Apache-2.0",
+  "root_module": "OAI.Geometry.Borsuk.Simplicial.UnitRadial",
+  "entrypoint_symbol": "OAI.BorsukNine.SimplicialChains.odd_sphere_dimension_bound",
+  "source_note": {
+    "path_in_atlas": "borsuk-complex-projectors.md",
+    "size": 7932,
+    "sha256": "23355c2b5880930772ea652fcf6cc2a524c4527af4538d5fca0e1a0943b6d462"
+  },
+  "atlas_reference_295": {
+    "id": 295,
+    "pdf_path": "preprints/A-nine-dimensional-counterexample-to-Borsuks-covering-assertion-September-23-2026/paper.pdf",
+    "sha256": "e7ffa6f812d97395aa7794f4dc0f394ea36f24b00ced0acad29157c4c3bcca87"
+  },
+  "file_count": 31,
+  "total_bytes": 149411,
+  "files": [
+    {
+      "module": "OAI.Geometry.Borsuk.MatrixGeometry.MatrixKernel",
+      "path": "OAI/Geometry/Borsuk/MatrixGeometry/MatrixKernel.lean",
+      "size": 4361,
+      "sha256": "cd69bd1887be2b24c5c9621a34a4f1cb15a009a9177806a299f9064a66f0f38b",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/MatrixGeometry/MatrixKernel.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.MatrixGeometry.MatrixNorm",
+      "path": "OAI/Geometry/Borsuk/MatrixGeometry/MatrixNorm.lean",
+      "size": 2660,
+      "sha256": "815e98f66530cc5f712c52edfc12a6b42fc34345c4b55f2d239aaec4d8185284",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/MatrixGeometry/MatrixNorm.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.MatrixGeometry.SignedExtension",
+      "path": "OAI/Geometry/Borsuk/MatrixGeometry/SignedExtension.lean",
+      "size": 5207,
+      "sha256": "340127bf097e91e77f9fa32e742c8bd8fd6171fec633bae5edfb896ad5f955e9",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/MatrixGeometry/SignedExtension.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.MatrixGeometry.SymmetricCoordinates",
+      "path": "OAI/Geometry/Borsuk/MatrixGeometry/SymmetricCoordinates.lean",
+      "size": 2473,
+      "sha256": "b4a0fcfd73a00f187d109bf5c879fe439c4e1302d1ad83b578b755ef9cd12a88",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/MatrixGeometry/SymmetricCoordinates.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Model",
+      "path": "OAI/Geometry/Borsuk/Model.lean",
+      "size": 643,
+      "sha256": "3203ab1c5b886a112c51452aa841391c0ea9e9ab2bf1d403d94869b9003da115",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Model.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Projectors.Basic",
+      "path": "OAI/Geometry/Borsuk/Projectors/Basic.lean",
+      "size": 11829,
+      "sha256": "3373eafbdd86750fc2cc75a4c24a160208c591e5a82e8d7ebfd2e9397e5db45a",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Projectors/Basic.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.BarycenterNeg",
+      "path": "OAI/Geometry/Borsuk/Simplicial/BarycenterNeg.lean",
+      "size": 3560,
+      "sha256": "75c9c0645cf908db8f1f074cad111373b453e715622c7528fc069cfb49decff0",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/BarycenterNeg.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.CrossChainDimensionBound",
+      "path": "OAI/Geometry/Borsuk/Simplicial/CrossChainDimensionBound.lean",
+      "size": 6501,
+      "sha256": "a4a42a6d5fd867f359161137535263a48b50ee7b088c1d8b4d4155106dbf8773",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/CrossChainDimensionBound.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.CrossEmbedding",
+      "path": "OAI/Geometry/Borsuk/Simplicial/CrossEmbedding.lean",
+      "size": 3477,
+      "sha256": "410d7d4aeac56b39250c7a0a4eecf956ce283c928b2c28f69738cec056304f7e",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/CrossEmbedding.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.Equivariance",
+      "path": "OAI/Geometry/Borsuk/Simplicial/Equivariance.lean",
+      "size": 6474,
+      "sha256": "9db79ad1e40f6d81a321a22f93b3c073ff35603a3f594d1bbc7d0ace2e483b20",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/Equivariance.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.F2",
+      "path": "OAI/Geometry/Borsuk/Simplicial/F2.lean",
+      "size": 5524,
+      "sha256": "7a1059cd375025a4adcd44dc21ee5208a960e5794a9423cad8a0703710a804f1",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/F2.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.FineCrossMap",
+      "path": "OAI/Geometry/Borsuk/Simplicial/FineCrossMap.lean",
+      "size": 7693,
+      "sha256": "2ff139e2e89efd945211e11e28566d7c6366bb32a2fc83ba1865f40ece9b7685",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/FineCrossMap.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.LinearMapSupport",
+      "path": "OAI/Geometry/Borsuk/Simplicial/LinearMapSupport.lean",
+      "size": 5641,
+      "sha256": "49a17023e0caf9079b5defdcff944b3d86dd2153be1564e53d9ee55a5a30ee36",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/LinearMapSupport.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.MapChainsEquivSimplexAll",
+      "path": "OAI/Geometry/Borsuk/Simplicial/MapChainsEquivSimplexAll.lean",
+      "size": 4979,
+      "sha256": "b291cc18aba109d1e299cbd63236908c704c86c5e39ef2446dd6e9867e4be168",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/MapChainsEquivSimplexAll.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.Maps",
+      "path": "OAI/Geometry/Borsuk/Simplicial/Maps.lean",
+      "size": 6597,
+      "sha256": "7b9b6ec9cb09749cab59ea8fed3c97ec26454a3dcabfed1e5357e8d19c993079",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/Maps.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.MaxIndex",
+      "path": "OAI/Geometry/Borsuk/Simplicial/MaxIndex.lean",
+      "size": 3719,
+      "sha256": "1b80dd0f110972e435eff7a96a0c1b5b86ac8d42ae9c011533f3531282cfde19",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/MaxIndex.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.MemSupportSimplex",
+      "path": "OAI/Geometry/Borsuk/Simplicial/MemSupportSimplex.lean",
+      "size": 2100,
+      "sha256": "8e97de452ff9bf37e83cb30967433a501909acdfddcbbf91b34e99c0ccebd9fb",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/MemSupportSimplex.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.NormMap",
+      "path": "OAI/Geometry/Borsuk/Simplicial/NormMap.lean",
+      "size": 4557,
+      "sha256": "b5ad77752c30891c6ecc65febc9f648c94f2a38f74aff2c2bd01a2badaed288a",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/NormMap.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.Refinement",
+      "path": "OAI/Geometry/Borsuk/Simplicial/Refinement.lean",
+      "size": 5360,
+      "sha256": "35926d34d93e81f84de2738e4edbb004bdb6921f3725b75f2d30fbb4afab72fd",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/Refinement.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.SignedVertex",
+      "path": "OAI/Geometry/Borsuk/Simplicial/SignedVertex.lean",
+      "size": 8992,
+      "sha256": "f6bdcfbf62bba594e1991ce3af0d5ddc6f012248b254474c8340da2f2e2cea54",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/SignedVertex.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.SimplexMemDegreeAll",
+      "path": "OAI/Geometry/Borsuk/Simplicial/SimplexMemDegreeAll.lean",
+      "size": 7295,
+      "sha256": "dca21a3753e96d5ca23881e56be2a108661e58e51d1a3a7cc7548ee004fb9fbe",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/SimplexMemDegreeAll.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.SubdivSimplex",
+      "path": "OAI/Geometry/Borsuk/Simplicial/SubdivSimplex.lean",
+      "size": 3394,
+      "sha256": "568df98fecf73af526ffcb188d1bc5703b785168be9ff45037ce2c523655b864",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/SubdivSimplex.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Simplicial.UnitRadial",
+      "path": "OAI/Geometry/Borsuk/Simplicial/UnitRadial.lean",
+      "size": 5337,
+      "sha256": "69cdd6de32f6fa21291b1484a5eb0671f6f5ae0826ee29a53e878f882d1078e0",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Simplicial/UnitRadial.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.SmithTheory.Involution",
+      "path": "OAI/Geometry/Borsuk/SmithTheory/Involution.lean",
+      "size": 2079,
+      "sha256": "f7fa9723ed6391b7a54c3fbb513407760ed23b844998df6b489657a6150822a3",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/SmithTheory/Involution.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.SphereGeometry.HomogeneousLift",
+      "path": "OAI/Geometry/Borsuk/SphereGeometry/HomogeneousLift.lean",
+      "size": 4958,
+      "sha256": "cb3cc661ea6e0b1043766b9413eaf154216bdc0d854eb8190bfd2ec48ecf4271",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/SphereGeometry/HomogeneousLift.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.SphereGeometry.IntegralLift",
+      "path": "OAI/Geometry/Borsuk/SphereGeometry/IntegralLift.lean",
+      "size": 5883,
+      "sha256": "a3dec8aaf8c197f207ab25a36c70a40cf1c993ac7cdc146ebed99388878b52a7",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/SphereGeometry/IntegralLift.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.SphereGeometry.OddSphereMap",
+      "path": "OAI/Geometry/Borsuk/SphereGeometry/OddSphereMap.lean",
+      "size": 4023,
+      "sha256": "3d7d0b1e48efa38e1d26fb3105e01e96b83cfa3544071d21a903119243017272",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/SphereGeometry/OddSphereMap.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.SphereGeometry.SphereExtension",
+      "path": "OAI/Geometry/Borsuk/SphereGeometry/SphereExtension.lean",
+      "size": 2714,
+      "sha256": "b9409bbf71c9aaa74f890056622fe52de896f4c3a381d9f45c7a4ca66e1475ca",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/SphereGeometry/SphereExtension.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.SphereGeometry.SphereMeasure",
+      "path": "OAI/Geometry/Borsuk/SphereGeometry/SphereMeasure.lean",
+      "size": 3109,
+      "sha256": "fa5a44b79f29c7e5730a3ab8d8e40cc5300bf557f52fe42694f3d13d3ea524e0",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/SphereGeometry/SphereMeasure.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.SphereGeometry.SphereMoments",
+      "path": "OAI/Geometry/Borsuk/SphereGeometry/SphereMoments.lean",
+      "size": 4076,
+      "sha256": "3327408fefc8e847e4d1036a49b9b901a9d422282b890c1798f210e94faa298b",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/SphereGeometry/SphereMoments.lean"
+    },
+    {
+      "module": "OAI.Geometry.Borsuk.Support.FullSupport",
+      "path": "OAI/Geometry/Borsuk/Support/FullSupport.lean",
+      "size": 4196,
+      "sha256": "df0d44ad6a023b11e5aa35b17456944511a8a7fbea27de5fc81bd48d1425bea7",
+      "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk/Support/FullSupport.lean"
+    }
+  ]
+}

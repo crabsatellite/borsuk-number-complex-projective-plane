@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this work and formalization using the metadata below."
+title: "The Borsuk Number of the Complex Projective Plane Projector Set"
+version: "1.0.0"
+url: https://github.com/crabsatellite/borsuk-number-complex-projective-plane
+authors:
+  - family-names: Li
+    given-names: Alex Chengyu
+preferred-citation:
+  type: article
+  title: "The Borsuk Number of the Complex Projective Plane Projector Set"
+  authors:
+    - family-names: Li
+      given-names: Alex Chengyu
+  url: https://github.com/crabsatellite/borsuk-number-complex-projective-plane
