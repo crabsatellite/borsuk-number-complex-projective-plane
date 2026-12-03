@@ -1,0 +1,1276 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=1in,vmargin=0.88in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,array}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The Borsuk Number of the Complex Projective Plane Projector Set},
+  pdfauthor={Alex Chengyu Li}
+}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\CP}{\mathbb{CP}}
+\newcommand{\RP}{\mathbb{RP}}
+
+\begin{document}
+
+\title{The Borsuk Number of the Complex Projective Plane Projector Set}
+\author{Alex Chengyu Li}
+\date{December 2026}
+\thanks{This manuscript is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\subjclass[2020]{Primary 52C17; Secondary 55M20, 53C30, 15B57}
+
+\begin{abstract}
+Let $\Herm(3)$ be the nine-dimensional real vector space of $3\times 3$ complex
+Hermitian matrices equipped with the Frobenius norm
+$\|A\|_F=\sqrt{\Tr(A^2)}$. The trace-one affine hyperplane
+$\mathcal{H}_1=\{A\in\Herm(3):\Tr A=1\}$ is isometric to Euclidean
+eight-space $\R^8$. Inside $\mathcal{H}_1$, let
+$X=\{P_x=xx^* : x\in\C^3,\ \|x\|_2=1\}$ be the compact manifold of rank-one
+orthogonal projectors representing the complex projective plane $\CP^2$. Since
+$\|P_x-P_y\|_F^2=2-2\lvert\langle x,y\rangle\rvert^2$, the set $X$ has
+diameter $\sqrt{2}$, achieved precisely by pairs of orthogonal lines. Write
+$b(Y)$ for the Borsuk number of a bounded Euclidean set $Y$ of positive
+diameter, namely the minimum number of subsets of diameter strictly less than
+$\diam(Y)$ needed to cover $Y$. We prove that
+\[
+ b(X)=9.
+\]
+This confirms the numerical prediction $b(X)\le 9$ of acprk (October 2026)
+for this projector set in $\R^8$. The covering assertion
+$b(Y)\le 9$ for arbitrary bounded sets $Y\subset\R^8$ of positive diameter
+remains open.
+
+For the lower bound $b(X)\ge 9$, we adapt the spectral extension of OpenAI's
+nine-dimensional $\RP^3$ counterexample (September 2026) to $\Herm(3)$: any
+cover of $X$ by $m$ smaller-diameter subsets induces a continuous partition of
+unity separating orthogonal lines, which lifts via sphere-averaged positive
+square roots and positive and negative spectral parts to a continuous odd
+map from the unit sphere $S^8\subset\Herm(3)$ to $\R^m\setminus\{0\}$, forcing
+$m\ge 9$ by the Borsuk--Ulam theorem. For the upper bound $b(X)\le 9$, we first
+show that every cell of a Voronoi nearest-line partition for the nine Hesse
+equiangular lines used in prior numerical tests still has full diameter
+$\sqrt{2}$. Replacing that minus-sign orbit by Hughston and Salamon's
+plus-sign coordinate-midpoint equiangular configuration and biasing each pair
+of nonzero coordinates by $\varepsilon=1/5000$ yields nine explicit closed caps
+of threshold $\tau=1/2+\varepsilon/8=20001/40000$, each having diameter at most
+$\sqrt{2-2/20000^2}<\sqrt{2}$. Every complete nonscalar fixed-spectrum unitary
+orbit $\mathcal{O}_\lambda\subset\Herm(3)$ also satisfies
+$b(\mathcal{O}_\lambda)\le 9$. Three-eigenvalue orbits admit a pullback of the
+nine-cap cover along the top-eigenvalue projector. Two-eigenvalue orbits are
+similar to $X$ and have Borsuk number exactly nine. The main result and these
+orbit bounds are kernel-checked in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Fix the standard Hermitian inner product
+$\langle u,v\rangle=\sum_{k=0}^2\overline{u_k}\,v_k$ on $\C^3$ (conjugate-linear
+in the first argument and linear in the second) and Euclidean norm
+$\|u\|_2=\sqrt{\langle u,u\rangle}$, with standard basis $e_0,e_1,e_2$ whose
+indices are always read modulo $3$. Write $A^*$ for the conjugate transpose of a
+matrix $A\in\C^{3\times 3}$, and let
+$\Herm(3)=\{A\in\C^{3\times 3}:A^*=A\}$ denote the real vector space of
+$3\times 3$ Hermitian matrices, equipped with the real Frobenius inner product
+$\langle A,B\rangle_F=\Tr(AB)$ and norm $\|A\|_F=\sqrt{\Tr(A^2)}$. Each unit
+vector $x\in\C^3$ defines the rank-one orthogonal projector
+$P_x=xx^*\in\Herm(3)$, acting by $P_x v=\langle x,v\rangle x$ and depending
+only on the complex line $[x]=\C x\in\CP^2$. Since $\Tr(P_x)=\|x\|_2^2=1$, the
+set of all such projectors,
+\[
+ X=\{P_x=xx^* : x\in\C^3,\ \|x\|_2=1\},
+\]
+lies inside the eight-dimensional real affine hyperplane
+\[
+ \mathcal{H}_1=\{A\in\Herm(3):\Tr A=1\}.
+\]
+
+For a nonempty bounded subset $Y$ of a metric space $(M,d)$, its
+\emph{diameter} is $\diam(Y)=\sup_{p,q\in Y}d(p,q)$, with the convention
+$\diam(\varnothing)=0$. Whenever $\diam(Y)>0$, the \emph{Borsuk number} $b(Y)$
+is the smallest integer $m\ge 1$ such that $Y$ can be covered by $m$ subsets
+$A_1,\ldots,A_m\subseteq Y$ each satisfying $\diam(A_i)<\diam(Y)$, if such
+a cover exists. For bounded Euclidean sets a finite cover exists by total
+boundedness. Covers and
+partitions yield the exact same number: given any cover $A_1,\ldots,A_m$ of $Y$,
+the disjoint sets $A_i'=A_i\setminus\bigcup_{k<i}A_k$ satisfy
+$A_i'\subseteq A_i$, hence $\diam(A_i')\le\diam(A_i)<\diam(Y)$, and still
+cover $Y$.
+
+In 1933, Borsuk~\cite[p.~190]{Borsuk1933} asked whether every bounded subset of
+$\R^d$ of positive diameter satisfies $b(Y)\le d+1$. Kahn and
+Kalai~\cite{KahnKalai1993} disproved this assertion in high dimensions, and
+subsequent finite constructions lowered the counterexample dimension to
+$65$~\cite{Bondarenko2014}, $64$~\cite{JenrichBrouwer2014}, and
+$63$~\cite{Grinsztajn2026}. Using the classical projector embedding of projective
+spaces~\cite[\S5, Theorem~2]{ConwayHardinSloane1996} and~\cite[\S2.3]{Kalai2015},
+OpenAI~\cite[Theorem~1.1]{OpenAI2026BorsukNine} proved in September 2026 that
+the compact set of rank-one orthogonal projectors on $\R^4$ inside the
+nine-dimensional trace-one symmetric space has diameter $\sqrt{2}$ and cannot be
+covered by ten subsets of smaller diameter, establishing a counterexample in
+dimension $9$. Shortly thereafter, acprk~\cite{Acprk2026Borsuk} examined the
+complex analogue $X\subset\mathcal{H}_1\cong\R^8$ numerically, testing a
+Voronoi nearest-line partition around nine Hesse equiangular lines and reporting
+a conjectural upper bound $b(X)\le 9$.
+
+Our first theorem resolves the exact Borsuk number of $X$ and supplies an
+explicit nine-cap covering certificate. Throughout, set $\omega=e^{2\pi i/3}$
+and define, for $j,r\in\{0,1,2\}$ and $s\in[0,1]$, the unit vectors
+% formal-claim-begin: borsuk-eq-centers
+\begin{equation}\label{eq:centers}
+ c_{jr}(s)=\sqrt{\frac{1+s}{2}}\,e_j+\omega^r\sqrt{\frac{1-s}{2}}\,e_{j+1},
+\end{equation}
+% formal-claim-end: borsuk-eq-centers
+where $e_{j+1}$ denotes $e_{(j+1)\bmod 3}$. Set $\varepsilon=1/5000$ and
+$\tau=1/2+\varepsilon/8=20001/40000$.
+
+% formal-claim-begin: borsuk-thm-main
+\begin{theorem}[Exact Borsuk number of the $\CP^2$ projector set]\label{thm:main}
+The compact set $X=\{xx^* : x\in\C^3,\ \|x\|_2=1\}\subset\mathcal{H}_1\cong\R^8$
+has Frobenius diameter $\sqrt{2}$ and satisfies
+\[
+ b(X)=9.
+\]
+Specifically, every cover of $X$ by subsets of diameter strictly less than
+$\sqrt{2}$ has at least $9$ parts, while the nine closed caps
+\begin{equation}\label{eq:caps}
+ C_{jr}=\{P_x\in X : \Tr(P_{c_{jr}(\varepsilon)}P_x)\ge\tau\}
+ =\{P_x\in X : \lvert\langle c_{jr}(\varepsilon),x\rangle\rvert^2\ge\tau\}
+ \qquad(j,r\in\{0,1,2\})
+\end{equation}
+cover $X$ and each satisfy
+\[
+ \diam(C_{jr})\le\sqrt{2-\frac{2}{20000^2}}<\sqrt{2}.
+\]
+\end{theorem}
+% formal-claim-end: borsuk-thm-main
+
+Theorem~\ref{thm:main} gives $b(X)=9=8+1$ for the projector manifold $X$
+in its eight-dimensional Euclidean ambient space. For general bounded
+subsets of positive diameter in $\R^8$, the bound $b(Y)\le 9$ remains open.
+Tolmachev~\cite{Tolmachev2026} proves the general bound $b(Y)\le 89$.
+
+The same nine-cap covering extends to every complete nonscalar unitary orbit in
+$\Herm(3)$. Given real numbers $\lambda_1\ge\lambda_2\ge\lambda_3$ with
+$\lambda_1>\lambda_3$, write
+\[
+ \mathcal{O}_\lambda=\{U\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)U^* : U\in\mathrm{U}(3)\}
+\]
+for the isospectral orbit of Hermitian $3\times 3$ matrices with ordered
+eigenvalues $\lambda=(\lambda_1,\lambda_2,\lambda_3)$, equipped with the
+Frobenius metric. Because every matrix in $\mathcal{O}_\lambda$ has trace
+$\lambda_1+\lambda_2+\lambda_3$, $\mathcal{O}_\lambda$ lies in an
+eight-dimensional real affine hyperplane isometric to $\R^8$.
+
+% formal-claim-begin: borsuk-thm-orbit
+\begin{theorem}[Fixed-spectrum unitary orbits]\label{thm:orbit}
+Let $\lambda_1\ge\lambda_2\ge\lambda_3$ be real numbers with
+$\lambda_1>\lambda_3$. Then the complete unitary orbit $\mathcal{O}_\lambda$
+has Frobenius diameter $\sqrt{2}(\lambda_1-\lambda_3)$ and satisfies
+$b(\mathcal{O}_\lambda)\le 9$. More precisely:
+\begin{enumerate}
+ \item[\textup{(a)}] If $\lambda_1>\lambda_2=\lambda_3$ or
+ $\lambda_1=\lambda_2>\lambda_3$, then $\mathcal{O}_\lambda$ is similar to $X$
+ under a Frobenius similarity of ratio $\lambda_1-\lambda_3$, so
+ $b(\mathcal{O}_\lambda)=9$.
+ \item[\textup{(b)}] If $\lambda_1>\lambda_2>\lambda_3$, pulling back the nine
+ caps $C_{jr}$ of Theorem~\ref{thm:main} via the continuous top-eigenspace
+ projector
+ $P_1(A)=\frac{(A-\lambda_2 I_3)(A-\lambda_3 I_3)}{(\lambda_1-\lambda_2)(\lambda_1-\lambda_3)}$
+ yields nine closed subsets $K_{jr}=\{A\in\mathcal{O}_\lambda:P_1(A)\in C_{jr}\}$
+ covering $\mathcal{O}_\lambda$ with
+ \[
+  \diam(K_{jr})\le\sqrt{2(\lambda_1-\lambda_3)^2-\frac{2(\lambda_1-\lambda_2)^2}{20000^2}}
+  <\sqrt{2}(\lambda_1-\lambda_3).
+ \]
+\end{enumerate}
+\end{theorem}
+% formal-claim-end: borsuk-thm-orbit
+
+The hypotheses of Theorem~\ref{thm:orbit} require a complete orbit and at least
+two distinct eigenvalues. A constant spectrum gives a singleton of diameter
+zero. The covering question for general sets with varying spectra remains open.
+
+Why did the numerical partition tested in~\cite{Acprk2026Borsuk} require
+modification to yield a proof? A symmetric informationally complete (SIC) set in
+$\CP^2$ consists of $9$ complex lines $[v_1],\ldots,[v_9]$ with constant
+pairwise squared overlap $\lvert\langle v_a,v_b\rangle\rvert^2=1/4$ for
+$a\ne b$~\cite{RenesBlumeKohoutScottCaves2004,Zauner2011}. In
+dimension $3$, the standard Weyl--Heisenberg orbit of $[0,1,-1]^T$ produces the
+classical Hesse configuration of nine inflection points of a cubic
+curve~\cite{Hesse1844,HughstonSalamon2016}. The program in~\cite{Acprk2026Borsuk}
+partitions $X$ into nine Voronoi cells $V_{ab}$ according to which of the nine
+Hesse SIC projectors $P_{h_{ab}}$ is closest in Frobenius distance (equivalently,
+which $h_{ab}$ maximizes $\lvert\langle h_{ab},x\rangle\rvert^2$), breaking ties
+arbitrarily. We prove that every such cell still reaches the full diameter
+$\sqrt{2}$.
+
+% formal-claim-begin: borsuk-prop-hesse-fail
+\begin{proposition}[Diameter of the Hesse Voronoi cells]\label{prop:hesse-fail}
+Let $h_{ab}$ ($a,b\in\{0,1,2\}$) be the nine Hesse SIC unit vectors generated
+from $b_0=(0,1,-1)/\sqrt{2}$ by $(h_{ab})_k=(b_0)_{k-a\bmod 3}\,\omega^{bk}$.
+For any cover $X=\bigcup_{a,b}V_{ab}$ in which every $P_x\in V_{ab}$ satisfies
+$\lvert\langle h_{ab},x\rangle\rvert^2=\max_{a',b'}\lvert\langle h_{a',b'},x\rangle\rvert^2$,
+every cell satisfies $\diam(V_{ab})=\sqrt{2}$.
+\end{proposition}
+% formal-claim-end: borsuk-prop-hesse-fail
+
+\paragraph{Proof idea.}
+The lower bound $b(X)\ge 9$ transfers Sections~2--3 of
+OpenAI~\cite{OpenAI2026BorsukNine} from real four-dimensional projectors in
+$\mathrm{Sym}_4(\R)$ to complex three-dimensional projectors in $\Herm(3)$: a
+smaller-diameter cover of $X$ gives a continuous partition of unity
+$f=(f_1,\ldots,f_m)\colon X\to\R^m$ separating orthogonal lines, which lifts via
+the sphere-averaged positive extension
+$G(B)=3\int_{S^5}\|B^{1/2}z\|_2^2\,f(P_{B^{1/2}z/\|B^{1/2}z\|_2})\,d\sigma(z)$
+(taking the integrand to be $0$ whenever $B^{1/2}z=0$) and spectral
+decomposition $H(A)=G(A_+)-G(A_-)$ to a continuous odd map
+$S^8\to\R^m\setminus\{0\}$, ruling out $m\le 8$ by the Borsuk--Ulam theorem.
+
+For the upper bound, the unperturbed coordinate-midpoint configuration $c_{jr}(0)$
+is the orbit of $[0,1,1]^T\in\CP^2$ under the finite Weyl--Heisenberg group
+generated by cyclic coordinate shifts and the diagonal phase rotation
+$\operatorname{diag}(1,\omega,\omega^2)$ (denoted $(W\times H)\cdot[0,1,1]$
+in~\cite[Proposition~3.3]{HughstonSalamon2016}). At $s=0$, both the Hesse
+orbit of $[0,1,-1]^T$ and the plus-sign orbit of $[0,1,1]^T$ fail to cover $X$
+with threshold strictly above $1/2$: each standard basis vector $e_k$ has maximum
+overlap $1/2$ across six centers simultaneously, so orthogonal pairs
+$(e_{k+1},e_{k+2})$ sit on shared Voronoi boundaries and are approached from
+within a single Voronoi cell. Replacing $[0,1,-1]^T$ by $[0,1,1]^T$ ensures that
+any triple of centers supported on the three distinct coordinate pairs has
+determinant $\lvert 1+\omega^k\rvert\ge 1$, bounding away the case where three
+low scores occur on distinct pairs. Adding the small cyclic bias
+$\varepsilon=1/5000$ then shifts weight toward $e_j$ in $c_{jr}(\varepsilon)$,
+forcing any vector where all nine overlaps fall at or below
+$\tau=1/2+\varepsilon/8$ to concentrate near a single axis $e_j$, where the
+average of the three biased scores centered on $(e_j,e_{j+1})$ already exceeds
+$\tau$. Finally, a shifted doubly stochastic identity for $\Tr(AB)$ converts the
+resulting overlap bound $\lvert\langle u_1,v_1\rangle\rvert\ge 1/20000$ between
+top eigenvectors into a strict diameter gap on $\mathcal{O}_\lambda$.
+
+\paragraph{Organization.}
+Section~\ref{sec:geometry} establishes the isometric identification
+$\mathcal{H}_1\cong\R^8$, the Frobenius distance formula on $X$, and
+Proposition~\ref{prop:hesse-fail}. Section~\ref{sec:lower} proves the lower
+bound $b(X)\ge 9$. Section~\ref{sec:upper} proves the nine-cap covering
+certificate and completes Theorem~\ref{thm:main}. Section~\ref{sec:orbits}
+proves Theorem~\ref{thm:orbit} for fixed-spectrum unitary orbits.
+Section~\ref{sec:history} situates the result in the literature and documents
+the accompanying Lean~4 formalization.
+
+\section{Projector Geometry and the Hesse Partition}\label{sec:geometry}
+
+We first verify the Euclidean structure of $\Herm(3)$ and $\mathcal{H}_1$ and
+the basic metric geometry of $X$.
+
+% formal-claim-begin: borsuk-lem-proj-geom
+\begin{lemma}[Euclidean coordinates and diameter of $X$]\label{lem:proj-geom}
+Let $\Herm(3)$ carry the Frobenius norm $\|A\|_F=\sqrt{\Tr(A^2)}$.
+\begin{enumerate}
+ \item[\textup{(a)}] The real-linear map $\Psi\colon\Herm(3)\to\R^9$ defined
+ for $A=(a_{jk})_{0\le j,k\le 2}\in\Herm(3)$ by
+ \[
+  \begin{aligned}
+  \Psi(A)=\biggl(
+   &\frac{a_{00}-a_{11}}{\sqrt{2}},\
+    \frac{a_{00}+a_{11}-2a_{22}}{\sqrt{6}},\
+    \frac{a_{00}+a_{11}+a_{22}}{\sqrt{3}},\\
+   &\sqrt{2}\operatorname{Re}a_{01},\
+    \sqrt{2}\operatorname{Im}a_{01},\
+    \sqrt{2}\operatorname{Re}a_{02},\
+    \sqrt{2}\operatorname{Im}a_{02},\
+    \sqrt{2}\operatorname{Re}a_{12},\
+    \sqrt{2}\operatorname{Im}a_{12}
+  \biggr)
+  \end{aligned}
+ \]
+ is a linear isometry onto $\R^9$. Dropping its third coordinate yields an
+ affine isometry $\Phi\colon\mathcal{H}_1\to\R^8$ onto $\R^8$.
+ \item[\textup{(b)}] The projector set $X=\{P_x=xx^* : x\in\C^3,\ \|x\|_2=1\}$
+ is a compact subset of $\mathcal{H}_1$.
+ \item[\textup{(c)}] For all unit vectors $x,y\in\C^3$,
+ \[
+  \|P_x-P_y\|_F^2=2-2\lvert\langle x,y\rangle\rvert^2.
+ \]
+ Consequently, $\diam(X)=\sqrt{2}$, and $\|P_x-P_y\|_F=\sqrt{2}$ if and only
+ if $\langle x,y\rangle=0$.
+\end{enumerate}
+\end{lemma}
+% formal-claim-end: borsuk-lem-proj-geom
+
+% relation-claim-begin: borsuk-lem-proj-geom-proof
+\begin{proof}
+(a) Since $A^*=A$, the diagonal entries $a_{00},a_{11},a_{22}$ are real and
+$a_{kj}=\overline{a_{jk}}$ for $j<k$. Direct expansion of the first three
+squares gives
+\begin{align*}
+ \frac{(a_{00}-a_{11})^2}{2}
+ +\frac{(a_{00}+a_{11}-2a_{22})^2}{6}
+ +\frac{(a_{00}+a_{11}+a_{22})^2}{3}
+ &=a_{00}^2+a_{11}^2+a_{22}^2.
+\end{align*}
+Since $\lvert a_{jk}\rvert^2+\lvert a_{kj}\rvert^2=2(\operatorname{Re}a_{jk})^2+2(\operatorname{Im}a_{jk})^2$
+for each $j<k$, we obtain
+\[
+ \|\Psi(A)\|_2^2=\sum_{j=0}^2 a_{jj}^2+2\sum_{0\le j<k\le 2}\lvert a_{jk}\rvert^2
+ =\sum_{j,k=0}^2 \lvert a_{jk}\rvert^2=\Tr(A^*A)=\Tr(A^2)=\|A\|_F^2.
+\]
+Thus $\Psi$ is a linear isometry. Since the real dimensions of $\Herm(3)$ and
+$\R^9$ are both $9$, $\Psi$ is a bijection onto $\R^9$. On $\mathcal{H}_1$,
+the third coordinate equals $\Tr(A)/\sqrt{3}=1/\sqrt{3}$, so dropping it leaves
+differences unchanged; conversely, any $v\in\R^8$ extends by inserting
+$1/\sqrt{3}$ in the third slot to a vector in $\R^9$ whose preimage under
+$\Psi$ has trace $1$ and lies in $\mathcal{H}_1$, so the resulting map
+$\Phi\colon\mathcal{H}_1\to\R^8$ is a surjective affine isometry.
+
+(b) The map $x\mapsto xx^*$ from the compact unit sphere
+$S^5=\{x\in\C^3:\|x\|_2=1\}$ to $\Herm(3)$ is polynomial in the real and
+imaginary parts of $x$, hence continuous. Since
+$\Tr(xx^*)=\sum_{k=0}^2\lvert x_k\rvert^2=1$, its image $X$ is a compact subset
+of $\mathcal{H}_1$.
+
+(c) For unit vectors $x,y\in\C^3$, we have
+\[
+ \Tr(P_x^2)=\Tr(xx^*xx^*)=\Tr(xx^*)=1,\qquad
+ \Tr(P_y^2)=1,
+\]
+and using cyclicity of the trace,
+\[
+ \Tr(P_x P_y)=\Tr(xx^*yy^*)=(x^*y)(y^*x)=\langle x,y\rangle\overline{\langle x,y\rangle}
+ =\lvert\langle x,y\rangle\rvert^2.
+\]
+Therefore
+\[
+ \|P_x-P_y\|_F^2=\Tr((P_x-P_y)^2)=\Tr(P_x^2)+\Tr(P_y^2)-2\Tr(P_xP_y)
+ =2-2\lvert\langle x,y\rangle\rvert^2.
+\]
+Hence $\|P_x-P_y\|_F\le\sqrt{2}$ for all $P_x,P_y\in X$, with equality
+if and only if $\langle x,y\rangle=0$. Because $e_0$ and $e_1$ are orthogonal
+unit vectors, $\|P_{e_0}-P_{e_1}\|_F=\sqrt{2}$, so $\diam(X)=\sqrt{2}$.
+\end{proof}
+% relation-claim-end: borsuk-lem-proj-geom-proof
+
+We now show why the unperturbed Hesse Voronoi partition fails to reduce the
+diameter of any of its nine pieces.
+
+% relation-claim-begin: borsuk-prop-hesse-fail-proof
+\begin{proof}[Proof of Proposition~\ref{prop:hesse-fail}]
+By Lemma~\ref{lem:proj-geom}(c), minimizing $\|P_{h_{ab}}-P_x\|_F$ is
+equivalent to maximizing $\lvert\langle h_{ab},x\rangle\rvert^2$. Fix $t\in(0,1)$
+and consider the two unit vectors
+\[
+ u_t=\frac{1}{\sqrt{1+t^2}}(0,1,-t)^T,\qquad
+ v_t=\frac{1}{\sqrt{1+t^2}}(0,t,-1)^T.
+\]
+Let us evaluate $\lvert\langle h_{ab},u_t\rangle\rvert^2$ across all nine pairs
+$(a,b)\in\{0,1,2\}^2$. Recall that $\omega=e^{2\pi i/3}$ satisfies
+$\omega^{-1}+\omega^{-2}=-1$, so
+$\operatorname{Re}(\omega^{-b})=-1/2$ for $b\in\{1,2\}$.
+\begin{itemize}
+ \item For $a=0$, $h_{0b}=\frac{1}{\sqrt{2}}(0,\omega^b,-\omega^{2b})^T$, so
+ \[
+  \lvert\langle h_{0b},u_t\rangle\rvert^2
+  =\frac{1}{2(1+t^2)}\bigl\lvert\omega^{-b}+t\omega^{-2b}\bigr\rvert^2
+  =\frac{1}{2(1+t^2)}\lvert 1+t\omega^{-b}\rvert^2
+  =\begin{cases}
+   \dfrac{(1+t)^2}{2(1+t^2)}, & b=0,\\[1.5ex]
+   \dfrac{1-t+t^2}{2(1+t^2)}, & b\in\{1,2\}.
+  \end{cases}
+ \]
+ \item For $a=1$, $h_{1b}=\frac{1}{\sqrt{2}}(-1,0,\omega^{2b})^T$, so
+ $\lvert\langle h_{1b},u_t\rangle\rvert^2=\dfrac{t^2}{2(1+t^2)}$.
+ \item For $a=2$, $h_{2b}=\frac{1}{\sqrt{2}}(1,-\omega^b,0)^T$, so
+ $\lvert\langle h_{2b},u_t\rangle\rvert^2=\dfrac{1}{2(1+t^2)}$.
+\end{itemize}
+Because $0<t<1$, we have $(1+t)^2=1+2t+t^2>\max(1-t+t^2,1,t^2)$. Thus $h_{00}$
+is the unique maximizer of $\lvert\langle h_{ab},u_t\rangle\rvert^2$, forcing
+$P_{u_t}\in V_{00}$. By symmetry between the second and third coordinates,
+swapping $1$ and $t$ yields
+$\lvert\langle h_{00},v_t\rangle\rvert^2=(1+t)^2/[2(1+t^2)]$ while the
+remaining eight values lie in $\{(1-t+t^2)/[2(1+t^2)],1/[2(1+t^2)],t^2/[2(1+t^2)]\}$,
+so $P_{v_t}\in V_{00}$ as well. Since
+$\lvert\langle u_t,v_t\rangle\rvert=2t/(1+t^2)\to 0$ as $t\downarrow 0$,
+Lemma~\ref{lem:proj-geom}(c) gives
+\[
+ \|P_{u_t}-P_{v_t}\|_F=\sqrt{2-\frac{8t^2}{(1+t^2)^2}}\longrightarrow\sqrt{2}
+ \qquad(t\downarrow 0),
+\]
+so $\diam(V_{00})=\sqrt{2}$.
+
+To handle arbitrary $(a,b)\in\{0,1,2\}^2$, define the unitary Weyl--Heisenberg
+operators $S_a,D_b\in\mathrm{U}(3)$ by $(S_a x)_k=x_{k-a\bmod 3}$ and
+$(D_b x)_k=\omega^{bk}x_k$. For every $(a',b')\in\{0,1,2\}^2$ and
+$k\in\{0,1,2\}$,
+\begin{align*}
+ (D_b S_a h_{a',b'})_k
+ &=\omega^{bk}(b_0)_{(k-a-a')\bmod 3}\,\omega^{b'(k-a)} \\
+ &=\omega^{-ab'}(b_0)_{(k-(a+a'))\bmod 3}\,\omega^{(b+b')k}
+ =\omega^{-ab'}(h_{a+a'\bmod 3,\ b+b'\bmod 3})_k.
+\end{align*}
+Hence $D_b S_a$ maps $h_{00}$ to $h_{ab}$ and permutes the nine projective
+lines $\{[h_{a',b'}]\}$ bijectively. Because $D_b S_a$ preserves inner products,
+both unit vectors $D_b S_a u_t$ and $D_b S_a v_t$ have unique maximum squared
+overlap with $h_{ab}$ and therefore map into $V_{ab}$, while maintaining
+$\lvert\langle D_b S_a u_t, D_b S_a v_t\rangle\rvert=\lvert\langle u_t,v_t\rangle\rvert=2t/(1+t^2)\to 0$.
+Thus $\diam(V_{ab})=\sqrt{2}$ for every $(a,b)$.
+\end{proof}
+% relation-claim-end: borsuk-prop-hesse-fail-proof
+
+% scope-claim-begin: borsuk-rem-voronoi-sampling
+\begin{remark}\label{rem:voronoi-sampling}
+In~\cite{Acprk2026Borsuk}, finite random sampling and local optimization around
+boundary orthogonal pairs did not detect $\diam(V_{ab})=\sqrt{2}$ because the
+limiting orthogonal pair $(P_{e_{a+1}},P_{e_{a+2}})$ sits on shared Voronoi
+boundaries: $\lvert\langle h_{a',b'},e_{a+1}\rangle\rvert^2=1/2$ for all six
+lines with $a'\in\{a,a+2\bmod 3\}$, while
+$\lvert\langle h_{a',b'},e_{a+2}\rangle\rvert^2=1/2$ for all six lines with
+$a'\in\{a,a+1\bmod 3\}$. Every interior pair $(P_{u_t},P_{v_t})$ in $V_{00}$
+satisfies $\lvert\langle u_t,v_t\rangle\rvert>0$, while the supremum of the
+Frobenius distance inside $V_{00}$ equals $\sqrt{2}$.
+\end{remark}
+% scope-claim-end: borsuk-rem-voronoi-sampling
+
+\section{The Topological Lower Bound}\label{sec:lower}
+
+To prove $b(X)\ge 9$, we adapt the spectral extension of OpenAI~\cite[\S\S2--3]{OpenAI2026BorsukNine}
+from real symmetric $4\times 4$ matrices to complex Hermitian $3\times 3$
+matrices. For completeness, we recall the classical Borsuk--Ulam theorem.
+
+% formal-claim-begin: borsuk-thm-borsuk-ulam
+\begin{theorem}[Borsuk--Ulam {\cite[Satz~II]{Borsuk1933}}, {\cite[Corollary~2B.7, p.~176]{Hatcher2002}}]\label{thm:borsuk-ulam}
+For every integer $n\ge 1$ and every continuous map
+$g\colon S^n\to\R^n$ on the Euclidean unit sphere $S^n=\{u\in\R^{n+1}:\|u\|_2=1\}$,
+there exists $u\in S^n$ such that $g(u)=g(-u)$. Equivalently, there is no
+continuous odd map $H\colon S^n\to\R^n\setminus\{0\}$ satisfying $H(-u)=-H(u)$
+for all $u\in S^n$.
+\end{theorem}
+% formal-claim-end: borsuk-thm-borsuk-ulam
+
+The second sentence follows immediately from the first: if $H\colon S^n\to\R^n$
+is continuous and odd, choosing $u\in S^n$ with $H(u)=H(-u)=-H(u)$ gives
+$H(u)=0$.
+
+The first step of the lower bound converts any cover of $X$ by $m$ subsets of
+diameter strictly less than $\sqrt{2}$ into a continuous partition of unity
+separating orthogonal lines, adapting~\cite[Lemma~2.4]{OpenAI2026BorsukNine} to
+the metric space $(X,\|\cdot\|_F)$.
+
+% formal-claim-begin: borsuk-lem-pou
+\begin{lemma}[Metric partition of unity]\label{lem:pou}
+Suppose $X$ is covered by $m\ge 1$ subsets $A_1,\ldots,A_m\subseteq X$ with
+$\diam(A_i)<\sqrt{2}$ for every $1\le i\le m$. Then there exists a continuous
+map $f=(f_1,\ldots,f_m)\colon X\to\R^m$ such that for all $P_x,P_y\in X$:
+\begin{enumerate}
+ \item[\textup{(a)}] $f_i(P_x)\ge 0$ for every $1\le i\le m$, and
+ $\sum_{i=1}^m f_i(P_x)=1$;
+ \item[\textup{(b)}] if $\langle x,y\rangle=0$, then
+ $\{i:f_i(P_x)>0\}\cap\{i:f_i(P_y)>0\}=\varnothing$.
+\end{enumerate}
+\end{lemma}
+% formal-claim-end: borsuk-lem-pou
+
+% relation-claim-begin: borsuk-lem-pou-proof
+\begin{proof}
+For each $1\le i\le m$, if $A_i=\varnothing$ put $U_i=\varnothing$; if
+$A_i\ne\varnothing$, set $\delta_i=(\sqrt{2}-\diam(A_i))/4>0$ and define the
+relatively open neighborhood
+\[
+ U_i=\{P\in X : \dist_F(P,A_i)<\delta_i\},
+\]
+where $\dist_F(P,S)=\inf_{Q\in S}\|P-Q\|_F$. Since $A_i\subseteq U_i$ for every
+$i$, the sets $U_1,\ldots,U_m$ form an open cover of $X$. Moreover, if
+$P,Q\in U_i$, choosing $P',Q'\in A_i$ with $\|P-P'\|_F<\delta_i$ and
+$\|Q-Q'\|_F<\delta_i$ gives
+\[
+ \|P-Q\|_F\le \|P-P'\|_F+\|P'-Q'\|_F+\|Q'-Q\|_F
+ < \diam(A_i)+2\delta_i=\frac{\diam(A_i)+\sqrt{2}}{2}<\sqrt{2}.
+\]
+Thus no $U_i$ contains a pair of projectors at Frobenius distance $\sqrt{2}$.
+
+For each $i$, define $g_i\colon X\to[0,\infty)$ by $g_i\equiv 0$ if
+$U_i=\varnothing$, $g_i\equiv 1$ if $U_i=X$, and
+$g_i(P)=\dist_F(P,X\setminus U_i)$ otherwise. Since $X\setminus U_i$ is closed
+in $X$, $g_i$ is $1$-Lipschitz (hence continuous) and satisfies
+$g_i(P)>0$ if and only if $P\in U_i$. Because $U_1,\ldots,U_m$ cover $X$, the
+continuous sum $S(P)=\sum_{k=1}^m g_k(P)$ is strictly positive everywhere on
+$X$. Setting $f_i(P)=g_i(P)/S(P)$ defines a continuous map
+$f=(f_1,\ldots,f_m)\colon X\to\R^m$ satisfying property~(a) and
+$f_i(P)>0\iff P\in U_i$. If $\langle x,y\rangle=0$, then
+$\|P_x-P_y\|_F=\sqrt{2}$ by Lemma~\ref{lem:proj-geom}(c), so $P_x$ and $P_y$
+cannot both belong to the same $U_i$, proving~(b).
+\end{proof}
+% relation-claim-end: borsuk-lem-pou-proof
+
+Next we record the elementary spectral properties of positive square roots and
+spectral parts in $\Herm(3)$ needed to extend $f$ from $X$ to all of
+$\Herm(3)$. Write $B\succeq 0$ for a positive semidefinite matrix
+$B\in\Herm(3)$, meaning $\langle v,Bv\rangle\ge 0$ for all $v\in\C^3$.
+
+% formal-claim-begin: borsuk-lem-sqrt
+\begin{lemma}[Positive square roots and spectral parts]\label{lem:sqrt}
+Every matrix $B\in\Herm(3)$ with $B\succeq 0$ has a unique positive
+semidefinite square root $B^{1/2}\in\Herm(3)$ satisfying $B^{1/2}\succeq 0$ and
+$(B^{1/2})^2=B$, and the map $B\mapsto B^{1/2}$ is continuous on
+$\Herm_+(3)=\{B\in\Herm(3):B\succeq 0\}$. Moreover, for any $A\in\Herm(3)$,
+defining
+\[
+ \lvert A\rvert=(A^2)^{1/2},\qquad
+ A_+=\frac{\lvert A\rvert+A}{2},\qquad
+ A_-=\frac{\lvert A\rvert-A}{2},
+\]
+we have $A_+,A_-\in\Herm_+(3)$, $A=A_+-A_-$, $(-A)_+=A_-$, $(-A)_-=A_+$,
+$A_+^{1/2}A_-^{1/2}=0$, and the maps $A\mapsto A_\pm$ are continuous on
+$\Herm(3)$.
+\end{lemma}
+% formal-claim-end: borsuk-lem-sqrt
+
+% relation-claim-begin: borsuk-lem-sqrt-proof
+\begin{proof}
+By the finite-dimensional spectral theorem, any $A\in\Herm(3)$ admits a unitary
+diagonalization $A=U\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)U^*$ with
+$U\in\mathrm{U}(3)$ and real eigenvalues $\lambda_1,\lambda_2,\lambda_3$. If
+$B\in\Herm_+(3)$, its eigenvalues satisfy $\lambda_k\ge 0$, so
+$R=U\operatorname{diag}(\sqrt{\lambda_1},\sqrt{\lambda_2},\sqrt{\lambda_3})U^*$
+belongs to $\Herm_+(3)$ and satisfies $R^2=B$. To see uniqueness, suppose
+$S\in\Herm_+(3)$ also satisfies $S^2=B$. For any eigenvalue $\mu\ge 0$ of $S$,
+we have $(S+\mu I_3)(S-\mu I_3)=B-\mu^2 I_3$. If $\mu>0$, then $S+\mu I_3$ is
+positive definite and hence invertible, so $\ker(S-\mu I_3)=\ker(B-\mu^2 I_3)$;
+if $\mu=0$, then $B v=0$ implies $\|Sv\|_2^2=\langle v,S^2v\rangle=\langle v,Bv\rangle=0$
+and hence $Sv=0$, so $\ker S=\ker B$ as well. Because $S$ is Hermitian, $\C^3$
+decomposes as the direct sum of the eigenspaces $\ker(S-\mu I_3)=\ker(B-\mu^2 I_3)$,
+on each of which $S$ acts as multiplication by $\mu=\sqrt{\mu^2}$. Because $R$
+likewise acts on each $\ker(B-\mu^2 I_3)$ as multiplication by $\sqrt{\mu^2}$,
+we obtain $S=R$.
+
+To prove continuity of $B\mapsto B^{1/2}$ on $\Herm_+(3)$, let
+$B_n\to B$ in $\Herm_+(3)$. Since
+$\|B_n^{1/2}\|_F^2=\Tr(B_n)\to\Tr(B)$, the sequence $(B_n^{1/2})$ is bounded in
+$\Herm(3)\cong\R^9$. Every subsequence of $(B_n^{1/2})$ therefore admits a
+convergent subsequence $B_{n_k}^{1/2}\to T\in\Herm(3)$. Passing to the limit in
+$\langle v,B_{n_k}^{1/2}v\rangle\ge 0$ and $(B_{n_k}^{1/2})^2=B_{n_k}$ gives
+$T\in\Herm_+(3)$ and $T^2=B$, so $T=B^{1/2}$ by uniqueness. Since every
+subsequence has a further subsequence converging to $B^{1/2}$, the full sequence
+satisfies $B_n^{1/2}\to B^{1/2}$.
+
+Finally, for $A=U\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)U^*\in\Herm(3)$,
+$A^2=U\operatorname{diag}(\lambda_1^2,\lambda_2^2,\lambda_3^2)U^*\in\Herm_+(3)$,
+so uniqueness gives $\lvert A\rvert=U\operatorname{diag}(\lvert\lambda_1\rvert,\lvert\lambda_2\rvert,\lvert\lambda_3\rvert)U^*$.
+Writing $t^+=\max(t,0)$ and $t^-=\max(-t,0)$, we obtain
+$A_\pm=U\operatorname{diag}(\lambda_1^\pm,\lambda_2^\pm,\lambda_3^\pm)U^*\in\Herm_+(3)$
+and $A_\pm^{1/2}=U\operatorname{diag}(\sqrt{\lambda_1^\pm},\sqrt{\lambda_2^\pm},\sqrt{\lambda_3^\pm})U^*$.
+Since $\lambda_k^+\lambda_k^-=0$ for each $k$, $A_+^{1/2}A_-^{1/2}=0$. Replacing
+$A$ by $-A$ leaves $A^2$ and $\lvert A\rvert$ unchanged and swaps $A_+$ with
+$A_-$, while continuity of $A\mapsto A_\pm$ follows from continuity of
+$A\mapsto A^2$ and $B\mapsto B^{1/2}$.
+\end{proof}
+% relation-claim-end: borsuk-lem-sqrt-proof
+
+We also record the second moment of the uniform probability measure $\sigma$ on
+the complex unit sphere $S^5=\{z\in\C^3:\|z\|_2=1\}$.
+
+% formal-claim-begin: borsuk-lem-sphere-moment
+\begin{lemma}[Second moment on $S^5$]\label{lem:sphere-moment}
+Let $\sigma$ be the unique $\mathrm{U}(3)$-invariant Borel probability measure on
+$S^5=\{z\in\C^3:\|z\|_2=1\}$. Then
+\[
+ \int_{S^5} zz^*\,d\sigma(z)=\frac{1}{3}I_3,
+\]
+and consequently $\int_{S^5}\|Mz\|_2^2\,d\sigma(z)=\frac{1}{3}\Tr(M^*M)$ for
+every $M\in\C^{3\times 3}$.
+\end{lemma}
+% formal-claim-end: borsuk-lem-sphere-moment
+
+% relation-claim-begin: borsuk-lem-sphere-moment-proof
+\begin{proof}
+Let $J=\int_{S^5}zz^*\,d\sigma(z)\in\Herm(3)$, whose $(a,b)$ entry is
+$J_{ab}=\int_{S^5}z_a\overline{z_b}\,d\sigma(z)$. For $a\ne b$, the unitary
+diagonal reflection $U_a\in\mathrm{U}(3)$ multiplying coordinate $a$ by $-1$
+and fixing the other two coordinates preserves $\sigma$, so
+$J_{ab}=\int_{S^5}(-z_a)\overline{z_b}\,d\sigma(z)=-J_{ab}$, giving
+$J_{ab}=0$. For diagonal entries, the coordinate permutation matrices in
+$\mathrm{U}(3)$ preserve $\sigma$, so $J_{00}=J_{11}=J_{22}$. Since
+$J_{00}+J_{11}+J_{22}=\int_{S^5}\|z\|_2^2\,d\sigma(z)=1$, we get $J_{aa}=1/3$
+and $J=\frac{1}{3}I_3$. Finally, for any $M\in\C^{3\times 3}$,
+\begin{align*}
+ \int_{S^5}\|Mz\|_2^2\,d\sigma(z)
+ &=\int_{S^5}\Tr(Mzz^*M^*)\,d\sigma(z) \\
+ &=\Tr\!\left(M\left(\int_{S^5}zz^*\,d\sigma(z)\right)M^*\right)
+ =\frac{1}{3}\Tr(MM^*)=\frac{1}{3}\Tr(M^*M). \qedhere
+\end{align*}
+\end{proof}
+% relation-claim-end: borsuk-lem-sphere-moment-proof
+
+We can now construct the odd sphere map and establish the lower bound
+$b(X)\ge 9$.
+
+% formal-claim-begin: borsuk-prop-odd-map
+\begin{proposition}[Continuous odd map on $\Herm(3)$]\label{prop:odd-map}
+Let $f\colon X\to\R^m$ be a continuous map satisfying properties~\textup{(a)}
+and~\textup{(b)} of Lemma~\ref{lem:pou}. Define $F_0\colon\C^3\to\R^m$ by
+$F_0(v)=\|v\|_2^2\,f(P_{v/\|v\|_2})$ for $v\ne 0$ and $F_0(0)=0$, and set
+\begin{align*}
+ G(B)&=3\int_{S^5} F_0(B^{1/2}z)\,d\sigma(z) &&(B\in\Herm_+(3)),\\
+ H(A)&=G(A_+)-G(A_-) &&(A\in\Herm(3)).
+\end{align*}
+Then $H\colon\Herm(3)\to\R^m$ is continuous, odd ($H(-A)=-H(A)$), and satisfies
+$\sum_{i=1}^m\lvert H(A)_i\rvert=\Tr\lvert A\rvert$. In particular, $H(A)\ne 0$
+for every nonzero $A\in\Herm(3)$.
+\end{proposition}
+% formal-claim-end: borsuk-prop-odd-map
+
+% relation-claim-begin: borsuk-prop-odd-map-proof
+\begin{proof}
+Since $0\le f_i(P)\le 1$ on $X$, we have $\|F_0(v)\|_\infty\le\|v\|_2^2$, so
+$F_0$ is continuous at $0$ as well as on $\C^3\setminus\{0\}$. Because $S^5$ is
+compact and $(B,z)\mapsto F_0(B^{1/2}z)$ is jointly continuous on
+$\Herm_+(3)\times S^5$ by Lemma~\ref{lem:sqrt}, dominated convergence (or
+uniform continuity on compact sets) implies that $G$ is continuous on
+$\Herm_+(3)$, and Lemma~\ref{lem:sqrt} then makes $H$ continuous on $\Herm(3)$.
+Since $(-A)_+=A_-$ and $(-A)_-=A_+$, we have $H(-A)=G(A_-)-G(A_+)=-H(A)$.
+
+For every $B\in\Herm_+(3)$, each coordinate $G(B)_i$ is nonnegative because
+$f_i\ge 0$, and summing over $1\le i\le m$ using
+$\sum_{i=1}^m F_0(v)_i=\|v\|_2^2$ together with Lemma~\ref{lem:sphere-moment}
+(applied to $M=B^{1/2}$, for which $(B^{1/2})^*B^{1/2}=B$) gives
+\[
+ \sum_{i=1}^m G(B)_i=3\int_{S^5}\|B^{1/2}z\|_2^2\,d\sigma(z)=\Tr B.
+\]
+Now fix $A\in\Herm(3)$ and any coordinate index $i\in\{1,\ldots,m\}$. We claim
+that $G(A_+)_i$ and $G(A_-)_i$ cannot both be strictly positive. Indeed, if
+$G(A_+)_i>0$, the nonnegative integrand $F_0(A_+^{1/2}z)_i$ cannot vanish for
+all $z\in S^5$, so there exists $z_1\in S^5$ with $u_1=A_+^{1/2}z_1\ne 0$ and
+$f_i(P_{u_1/\|u_1\|_2})>0$. Similarly, if $G(A_-)_i>0$, there exists
+$z_2\in S^5$ with $u_2=A_-^{1/2}z_2\ne 0$ and $f_i(P_{u_2/\|u_2\|_2})>0$.
+However, because $A_+^{1/2}$ is Hermitian and $A_+^{1/2}A_-^{1/2}=0$ by
+Lemma~\ref{lem:sqrt},
+\[
+ \langle u_1,u_2\rangle=\langle A_+^{1/2}z_1,A_-^{1/2}z_2\rangle
+ =\langle z_1,A_+^{1/2}A_-^{1/2}z_2\rangle=0,
+\]
+so $u_1/\|u_1\|_2$ and $u_2/\|u_2\|_2$ are orthogonal unit vectors sharing a
+positive coordinate $i$ of $f$, contradicting Lemma~\ref{lem:pou}(b).
+
+Consequently, for each $1\le i\le m$ at least one of $G(A_+)_i$ and $G(A_-)_i$
+is zero, so $\lvert H(A)_i\rvert=G(A_+)_i+G(A_-)_i$. Summing over $i$ gives
+\[
+ \sum_{i=1}^m\lvert H(A)_i\rvert=\Tr(A_+)+\Tr(A_-)=\Tr\lvert A\rvert.
+\]
+If $A\ne 0$ has real eigenvalues $\lambda_1,\lambda_2,\lambda_3$, then
+$\Tr\lvert A\rvert=\sum_{k=1}^3\lvert\lambda_k\rvert\ge\sqrt{\sum_{k=1}^3\lambda_k^2}=\|A\|_F>0$,
+so $H(A)\ne 0$.
+\end{proof}
+% relation-claim-end: borsuk-prop-odd-map-proof
+
+% formal-claim-begin: borsuk-cor-lower
+\begin{corollary}[Eight parts do not suffice]\label{cor:lower}
+Every cover of $X$ by subsets of diameter strictly less than $\sqrt{2}$ uses at
+least $9$ subsets; that is, $b(X)\ge 9$.
+\end{corollary}
+% formal-claim-end: borsuk-cor-lower
+
+% relation-claim-begin: borsuk-cor-lower-proof
+\begin{proof}
+Suppose $X$ could be covered by $m\le 8$ subsets of diameter strictly less than
+$\sqrt{2}$. Let $f\colon X\to\R^m$ be the continuous map given by
+Lemma~\ref{lem:pou}, and let $H\colon\Herm(3)\to\R^m$ be the continuous odd
+map of Proposition~\ref{prop:odd-map}. Under the linear isometry
+$\Psi\colon\Herm(3)\xrightarrow{\sim}\R^9$ of Lemma~\ref{lem:proj-geom}(a), the
+unit Frobenius sphere $\{A\in\Herm(3):\|A\|_F=1\}$ is identified with
+$S^8\subset\R^9$. Padding $H$ with $8-m$ zero coordinates yields a continuous
+odd map $\widetilde{H}\colon S^8\to\R^8\setminus\{0\}$, contradicting
+Theorem~\ref{thm:borsuk-ulam} for $n=8$.
+\end{proof}
+% relation-claim-end: borsuk-cor-lower-proof
+
+\section{Nine Explicit Biased Caps and the Upper Bound}\label{sec:upper}
+
+We now construct the explicit nine-cap cover~\eqref{eq:caps} and prove that
+each cap has diameter strictly less than $\sqrt{2}$. We begin with a general
+diameter bound for closed projector caps.
+
+% formal-claim-begin: borsuk-lem-cap-diam
+\begin{lemma}[Diameter of closed projector caps]\label{lem:cap-diam}
+Let $c\in\C^3$ be a unit vector and let $\tau\in(1/2,1]$. Then the closed cap
+$C(c,\tau)=\{P_x\in X : \lvert\langle c,x\rangle\rvert^2\ge\tau\}$ satisfies
+$\lvert\langle x,y\rangle\rvert\ge 2\tau-1>0$ for all $P_x,P_y\in C(c,\tau)$,
+and consequently
+\[
+ \diam(C(c,\tau))\le\sqrt{2-2(2\tau-1)^2}<\sqrt{2}.
+\]
+\end{lemma}
+% formal-claim-end: borsuk-lem-cap-diam
+
+% relation-claim-begin: borsuk-lem-cap-diam-proof
+\begin{proof}
+Because $\lvert\langle c,x\rangle\rvert^2=\Tr(P_c P_x)$ is continuous on $X$,
+$C(c,\tau)$ is closed in $X$. Let $P_x,P_y\in C(c,\tau)$ with unit vectors
+$x,y\in\C^3$. Choose a real angle $\theta$ such that
+$\tilde{y}=e^{i\theta}y$ satisfies $\langle x,\tilde{y}\rangle=\lvert\langle x,y\rangle\rvert$.
+Notice that $\lvert\langle c,\tilde{y}\rangle\rvert=\lvert\langle c,y\rangle\rvert$,
+and define
+\[
+ u_+=x+\tilde{y},\qquad u_-=x-\tilde{y}.
+\]
+Because $\langle x,\tilde{y}\rangle=\lvert\langle x,y\rangle\rvert$ is real,
+\[
+ \langle u_+,u_-\rangle=\|x\|_2^2-\|\tilde{y}\|_2^2+\langle\tilde{y},x\rangle-\langle x,\tilde{y}\rangle=0,
+\]
+and the norms of $u_+,u_-$ satisfy
+\[
+ \|u_\pm\|_2^2=2\pm 2\lvert\langle x,y\rangle\rvert.
+\]
+If $\lvert\langle x,y\rangle\rvert=1$, then $\lvert\langle x,y\rangle\rvert=1\ge 2\tau-1$
+and $\|P_x-P_y\|_F=0\le\sqrt{2-2(2\tau-1)^2}$ by Lemma~\ref{lem:proj-geom}(c).
+Otherwise $\lvert\langle x,y\rangle\rvert<1$,
+so $u_+$ and $u_-$ are both nonzero and mutually orthogonal. Applying Bessel's
+inequality to the orthonormal pair $\{u_+/\|u_+\|_2,\ u_-/\|u_-\|_2\}$ and the
+unit vector $c$ gives
+\begin{equation}\label{eq:bessel-pair}
+ \frac{\lvert\langle c,u_+\rangle\rvert^2}{\|u_+\|_2^2}
+ +\frac{\lvert\langle c,u_-\rangle\rvert^2}{\|u_-\|_2^2}\le \|c\|_2^2=1.
+\end{equation}
+On the other hand, by the parallelogram law in $\C$,
+\[
+ \lvert\langle c,u_+\rangle\rvert^2+\lvert\langle c,u_-\rangle\rvert^2
+ =\lvert\langle c,x\rangle+\langle c,\tilde{y}\rangle\rvert^2
+ +\lvert\langle c,x\rangle-\langle c,\tilde{y}\rangle\rvert^2
+ =2\bigl(\lvert\langle c,x\rangle\rvert^2+\lvert\langle c,\tilde{y}\rangle\rvert^2\bigr).
+\]
+Since $\|u_-\|_2^2=2-2\lvert\langle x,y\rangle\rvert\le 2+2\lvert\langle x,y\rangle\rvert=\|u_+\|_2^2$,
+multiplying~\eqref{eq:bessel-pair} by $\|u_+\|_2^2=2+2\lvert\langle x,y\rangle\rvert$
+yields
+\[
+ 2\bigl(\lvert\langle c,x\rangle\rvert^2+\lvert\langle c,y\rangle\rvert^2\bigr)
+ =\lvert\langle c,u_+\rangle\rvert^2+\lvert\langle c,u_-\rangle\rvert^2
+ \le \lvert\langle c,u_+\rangle\rvert^2+\frac{\|u_+\|_2^2}{\|u_-\|_2^2}\lvert\langle c,u_-\rangle\rvert^2
+ \le 2+2\lvert\langle x,y\rangle\rvert.
+\]
+Dividing by $2$ gives
+\[
+ 2\tau\le \lvert\langle c,x\rangle\rvert^2+\lvert\langle c,y\rangle\rvert^2\le 1+\lvert\langle x,y\rangle\rvert,
+\]
+so $\lvert\langle x,y\rangle\rvert\ge 2\tau-1>0$. Substituting this lower
+bound into Lemma~\ref{lem:proj-geom}(c) yields
+$\|P_x-P_y\|_F^2=2-2\lvert\langle x,y\rangle\rvert^2\le 2-2(2\tau-1)^2<2$.
+\end{proof}
+% relation-claim-end: borsuk-lem-cap-diam-proof
+
+In~\eqref{eq:centers}, the unperturbed centers $c_{jr}(0)=\frac{1}{\sqrt{2}}(e_j+\omega^r e_{j+1})$
+($j,r\in\{0,1,2\}$) form Hughston and Salamon's plus-sign Weyl--Heisenberg SIC
+orbit~\cite[Proposition~3.3]{HughstonSalamon2016}, namely the orbit of
+$[0,1,1]^T\in\CP^2$ under the operators $S_a,D_b$ from Section~\ref{sec:geometry}.
+For any unit vector $x=(x_0,x_1,x_2)^T\in\C^3$, write
+\[
+ p_{jr}=\lvert\langle c_{jr}(0),x\rangle\rvert^2
+ =\frac{1}{2}\bigl\lvert x_j+\omega^{-r}x_{j+1}\bigr\rvert^2,
+ \qquad
+ h_s(x)=\max_{j,r\in\{0,1,2\}}\lvert\langle c_{jr}(s),x\rangle\rvert^2.
+\]
+We next record the exact first and second moments of $(p_{jr})$ and the effect
+of the bias $s$.
+
+% formal-claim-begin: borsuk-lem-moments
+\begin{lemma}[Baseline moments and bias perturbation]\label{lem:moments}
+Let $x=(x_0,x_1,x_2)^T\in\C^3$ satisfy $\|x\|_2=1$.
+\begin{enumerate}
+ \item[\textup{(a)}] For each $j\in\{0,1,2\}$, writing $u=\lvert x_j\rvert^2$
+ and $v=\lvert x_{j+1}\rvert^2$,
+ \[
+  \sum_{r=0}^2 p_{jr}=\frac{3}{2}(u+v),\qquad
+  \sum_{r=0}^2 p_{jr}^2=\frac{3}{4}(u+v)^2+\frac{3}{2}uv.
+ \]
+ \item[\textup{(b)}] Across all nine centers,
+ \[
+  \sum_{j,r=0}^2 p_{jr}=3,\qquad
+  \sum_{j,r=0}^2 p_{jr}^2=\frac{3}{2}.
+ \]
+ \item[\textup{(c)}] For every $s\in[0,1]$ and all $j,r\in\{0,1,2\}$,
+ \[
+  \bigl\lvert\lvert\langle c_{jr}(s),x\rangle\rvert^2-p_{jr}\bigr\rvert\le s.
+ \]
+\end{enumerate}
+\end{lemma}
+% formal-claim-end: borsuk-lem-moments
+
+% relation-claim-begin: borsuk-lem-moments-proof
+\begin{proof}
+(a) Put $z=\overline{x_j}\,x_{j+1}$, so $\lvert z\rvert^2=uv$ and
+$p_{jr}=\frac{1}{2}(u+v)+t_r$ where $t_r=\operatorname{Re}(\omega^{-r}z)$.
+Because $1+\omega^{-1}+\omega^{-2}=0$, we have $\sum_{r=0}^2\omega^{-r}=0$ and
+$\sum_{r=0}^2\omega^{-2r}=0$. Writing $t_r=\frac{1}{2}(\omega^{-r}z+\omega^r\overline{z})$
+gives
+\[
+ \sum_{r=0}^2 t_r=0,\qquad
+ \sum_{r=0}^2 t_r^2=\frac{1}{4}\sum_{r=0}^2\bigl(\omega^{-2r}z^2+2\lvert z\rvert^2+\omega^{2r}\overline{z}^2\bigr)
+ =\frac{3}{2}\lvert z\rvert^2=\frac{3}{2}uv.
+\]
+Hence $\sum_{r=0}^2 p_{jr}=\frac{3}{2}(u+v)$, and
+\[
+ \sum_{r=0}^2 p_{jr}^2=\sum_{r=0}^2\Bigl(\frac{1}{2}(u+v)+t_r\Bigr)^2
+ =3\cdot\frac{(u+v)^2}{4}+0+\frac{3}{2}uv=\frac{3}{4}(u+v)^2+\frac{3}{2}uv.
+\]
+
+(b) Summing part~(a) over $j\in\{0,1,2\}$ uses each coordinate modulus twice,
+so $\sum_{j,r}p_{jr}=\frac{3}{2}\cdot 2\sum_{j=0}^2\lvert x_j\rvert^2=3$. For
+the second moment, putting $u_j=\lvert x_j\rvert^2$,
+\[
+ \sum_{j=0}^2\Bigl(\frac{3}{4}(u_j+u_{j+1})^2+\frac{3}{2}u_j u_{j+1}\Bigr)
+ =\frac{3}{4}\sum_{j=0}^2\bigl(u_j^2+u_{j+1}^2+4u_j u_{j+1}\bigr)
+ =\frac{3}{2}\Bigl(\sum_{j=0}^2 u_j\Bigr)^2=\frac{3}{2}.
+\]
+
+(c) Expanding $\lvert\langle c_{jr}(s),x\rangle\rvert^2$ via~\eqref{eq:centers}
+and subtracting $p_{jr}=\frac{1}{2}(\lvert x_j\rvert^2+\lvert x_{j+1}\rvert^2)+\operatorname{Re}(\omega^{-r}\overline{x_j}x_{j+1})$
+yields
+\[
+ \lvert\langle c_{jr}(s),x\rangle\rvert^2-p_{jr}
+ =\frac{s}{2}\bigl(\lvert x_j\rvert^2-\lvert x_{j+1}\rvert^2\bigr)
+ -\bigl(1-\sqrt{1-s^2}\bigr)\operatorname{Re}\bigl(\omega^{-r}\overline{x_j}\,x_{j+1}\bigr).
+\]
+Set $a=\lvert x_j\rvert$ and $b=\lvert x_{j+1}\rvert$, so $a^2+b^2\le 1$, and
+write $\alpha\in[0,\pi/2]$ for the angle with $\cos\alpha=\sqrt{1-s^2}$ and
+$\sin\alpha=s$. Using $\lvert a^2-b^2\rvert\le a^2+b^2$ and
+$\lvert\operatorname{Re}(\omega^{-r}\overline{x_j}x_{j+1})\rvert\le ab$, the
+triangle inequality gives
+\begin{align*}
+ \bigl\lvert\lvert\langle c_{jr}(s),x\rangle\rvert^2-p_{jr}\bigr\rvert
+ &\le \frac{\sin\alpha}{2}(a^2+b^2)+(1-\cos\alpha)\,ab \\
+ &\le (a^2+b^2)\biggl(\frac{\sin\alpha}{2}+\frac{1-\cos\alpha}{2}\biggr)
+ \le \frac{s+(1-\sqrt{1-s^2})}{2}.
+\end{align*}
+Since $\sqrt{1-s^2}\ge 1-s$ on $s\in[0,1]$ (as $1-s^2\ge (1-s)^2$ when
+$2s(1-s)\ge 0$), we have $1-\sqrt{1-s^2}\le s$, and the right-hand side is at
+most $s$.
+\end{proof}
+% relation-claim-end: borsuk-lem-moments-proof
+
+Now fix the explicit parameters of Theorem~\ref{thm:main}:
+\[
+ \varepsilon=\frac{1}{5000},\qquad
+ \tau=\frac{1}{2}+\frac{\varepsilon}{8}=\frac{20001}{40000},\qquad
+ \eta=\frac{9\varepsilon}{8}=\frac{9}{40000}.
+\]
+The next lemma shows that if all nine biased overlaps $\lvert\langle c_{jr}(\varepsilon),x\rangle\rvert^2$
+fall at or below $\tau$, then $x$ must be localized near a single coordinate
+axis.
+
+% scope-claim-begin: borsuk-lem-localize
+\begin{lemma}[Score dichotomy and axis localization]\label{lem:localize}
+Let $x=(x_0,x_1,x_2)^T\in\C^3$ be a unit vector satisfying $h_\varepsilon(x)\le\tau$.
+Then there exists a coordinate index $j\in\{0,1,2\}$ such that
+\[
+ d\coloneqq\sqrt{1-\lvert x_j\rvert^2}
+\]
+satisfies $d^2\le 48\eta=\frac{27}{2500}<\frac{1}{16}$, and in particular
+$0\le d<\frac{1}{4}$.
+\end{lemma}
+% scope-claim-end: borsuk-lem-localize
+
+% scope-claim-begin: borsuk-lem-localize-proof
+\begin{proof}
+Since $h_\varepsilon(x)\le\tau=1/2+\varepsilon/8$, Lemma~\ref{lem:moments}(c)
+at $s=\varepsilon$ yields
+\[
+ p_{jr}\le\tau+\varepsilon=\frac{1}{2}+\eta\qquad\text{for all }j,r\in\{0,1,2\}.
+\]
+Using Lemma~\ref{lem:moments}(b),
+\begin{equation}\label{eq:moment-gap}
+ \sum_{j,r=0}^2 p_{jr}\Bigl(\frac{1}{2}+\eta-p_{jr}\Bigr)
+ =\Bigl(\frac{1}{2}+\eta\Bigr)\sum_{j,r=0}^2 p_{jr}-\sum_{j,r=0}^2 p_{jr}^2
+ =3\Bigl(\frac{1}{2}+\eta\Bigr)-\frac{3}{2}=3\eta.
+\end{equation}
+Because $0\le p_{jr}\le\frac{1}{2}+\eta$, every summand in~\eqref{eq:moment-gap}
+is nonnegative and hence bounded above by $3\eta$. This produces a sharp
+two-regime dichotomy for each baseline score $p_{jr}$:
+\begin{itemize}
+ \item if $p_{jr}\le\frac{1}{4}$, then $\frac{1}{2}+\eta-p_{jr}\ge\frac{1}{4}$,
+ so $\frac{1}{4}p_{jr}\le 3\eta$, giving $p_{jr}\le 12\eta$;
+ \item if $p_{jr}>\frac{1}{4}$, then $p_{jr}(\frac{1}{2}+\eta-p_{jr})\le 3\eta$
+ implies $\frac{1}{2}+\eta-p_{jr}<12\eta$, giving $p_{jr}>\frac{1}{2}-11\eta$.
+\end{itemize}
+If at least seven of the nine scores belonged to the second regime
+$p_{jr}>\frac{1}{4}$, their sum would strictly exceed
+\[
+ 7\Bigl(\frac{1}{2}-11\eta\Bigr)=7\Bigl(\frac{1}{2}-\frac{99}{40000}\Bigr)
+ =\frac{139307}{40000}>3,
+\]
+contradicting $\sum_{j,r}p_{jr}=3$. Thus at least three indices $(j,r)$ belong to
+the low-score regime $p_{jr}\le 12\eta$.
+
+Suppose first that three low-score indices come from the three distinct
+coordinate pairs, say $(0,r_0)$, $(1,r_1)$, and $(2,r_2)$ with
+$p_{j,r_j}\le 12\eta$ for each $j\in\{0,1,2\}$. Put $\alpha_j=\omega^{-r_j}$
+and consider the $3\times 3$ matrices
+\[
+ A=\begin{pmatrix}
+  1 & \alpha_0 & 0 \\
+  0 & 1 & \alpha_1 \\
+  \alpha_2 & 0 & 1
+ \end{pmatrix},\qquad
+ B=\begin{pmatrix}
+  1 & -\alpha_0 & \alpha_0\alpha_1 \\
+  \alpha_1\alpha_2 & 1 & -\alpha_1 \\
+  -\alpha_2 & \alpha_2\alpha_0 & 1
+ \end{pmatrix}.
+\]
+By direct calculation, $(Ax)_j=x_j+\alpha_j x_{j+1}=\sqrt{2}\,\langle c_{j,r_j}(0),x\rangle$
+for each $j\in\{0,1,2\}$, so
+\[
+ \|Ax\|_2^2=2\bigl(p_{0,r_0}+p_{1,r_1}+p_{2,r_2}\bigr)\le 72\eta.
+\]
+On the other hand, direct matrix multiplication gives $BA=(\det A)I_3$ where
+$\det A=1+\alpha_0\alpha_1\alpha_2$. Since
+$\alpha_0\alpha_1\alpha_2=\omega^{-(r_0+r_1+r_2)}\in\{1,\omega,\omega^2\}$
+and $1+\omega=-\omega^2$, $1+\omega^2=-\omega$, we have
+$\lvert\det A\rvert\in\{1,2\}$, so $\lvert\det A\rvert\ge 1$. Because every
+entry of $B$ has modulus $1$, each row $b_k^*$ of $B$ satisfies $\|b_k\|_2^2=3$,
+and Cauchy--Schwarz applied to $(\det A)x_k=(BAx)_k=\langle b_k,Ax\rangle$ gives
+$\lvert\det A\rvert^2\lvert x_k\rvert^2\le 3\|Ax\|_2^2$ for each $k\in\{0,1,2\}$.
+Summing over $k$ yields
+\[
+ 1\le\lvert\det A\rvert^2\|x\|_2^2\le 9\|Ax\|_2^2=18\bigl(p_{0,r_0}+p_{1,r_1}+p_{2,r_2}\bigr),
+\]
+whence $p_{0,r_0}+p_{1,r_1}+p_{2,r_2}\ge\frac{1}{18}$. Yet
+$36\eta=\frac{81}{10000}<\frac{1}{18}$ (since $81\times 18=1458<10000$), a
+contradiction.
+
+Therefore some coordinate pair $k\in\{0,1,2\}$ contains at least two low-score
+indices, say $p_{k,r_1}\le 12\eta$ and $p_{k,r_2}\le 12\eta$ with $r_1\ne r_2$.
+Put $\zeta_1=\omega^{-r_1}$ and $\zeta_2=\omega^{-r_2}$. Since
+$r_1\not\equiv r_2\pmod{3}$, $\zeta_1\overline{\zeta_2}\in\{\omega,\omega^2\}$,
+so $\zeta_1+\zeta_2=\zeta_1(1+\overline{\zeta_1}\zeta_2)$ satisfies
+$\lvert\zeta_1+\zeta_2\rvert=\lvert 1+\omega^{\pm 1}\rvert=1$. Expanding both
+squared overlaps gives
+\[
+ 2(p_{k,r_1}+p_{k,r_2})
+ =\lvert x_k+\zeta_1 x_{k+1}\rvert^2+\lvert x_k+\zeta_2 x_{k+1}\rvert^2
+ =2(\lvert x_k\rvert^2+\lvert x_{k+1}\rvert^2)+2\operatorname{Re}\bigl((\zeta_1+\zeta_2)\overline{x_k}x_{k+1}\bigr).
+\]
+By the triangle inequality and $2\lvert x_k\rvert\lvert x_{k+1}\rvert\le\lvert x_k\rvert^2+\lvert x_{k+1}\rvert^2$,
+\[
+ 2(p_{k,r_1}+p_{k,r_2})
+ \ge 2(\lvert x_k\rvert^2+\lvert x_{k+1}\rvert^2)-2\lvert x_k\rvert\lvert x_{k+1}\rvert
+ \ge \lvert x_k\rvert^2+\lvert x_{k+1}\rvert^2.
+\]
+Taking the remaining index $j\equiv k+2\pmod{3}$ and using
+$d^2=1-\lvert x_j\rvert^2=\lvert x_k\rvert^2+\lvert x_{k+1}\rvert^2$, we obtain
+\[
+ d^2\le 2(p_{k,r_1}+p_{k,r_2})\le 48\eta=\frac{432}{40000}=\frac{27}{2500}<\frac{1}{16},
+\]
+and hence $0\le d<\frac{1}{4}$.
+\end{proof}
+% scope-claim-end: borsuk-lem-localize-proof
+
+We now finish the proof that $h_\varepsilon(x)>\tau$ for every unit vector $x$
+and assemble Theorem~\ref{thm:main}.
+
+% formal-claim-begin: borsuk-prop-upper
+\begin{proposition}[Nine-cap covering]\label{prop:upper}
+For every unit vector $x\in\C^3$, we have $h_\varepsilon(x)>\tau$. Hence the
+nine closed caps $C_{jr}$ in~\eqref{eq:caps} cover $X$.
+\end{proposition}
+% formal-claim-end: borsuk-prop-upper
+
+% relation-claim-begin: borsuk-prop-upper-proof
+\begin{proof}
+Suppose toward a contradiction that $h_\varepsilon(x)\le\tau$ for some unit
+vector $x=(x_0,x_1,x_2)^T\in\C^3$. By Lemma~\ref{lem:localize}, there exists
+$j\in\{0,1,2\}$ such that $d=\sqrt{1-\lvert x_j\rvert^2}$ satisfies
+$0\le d<1/4$. Since $\lvert x_{j+1}\rvert^2+\lvert x_{j-1}\rvert^2=d^2$, at
+least one of the two remaining coordinates, call it $y\in\{x_{j+1},x_{j-1}\}$,
+satisfies $\lvert y\rvert\ge d/\sqrt{2}$.
+
+Consider the three baseline centers $c_{j,r}(0)$ (if $y=x_{j+1}$) or
+$c_{j-1,r}(0)$ (if $y=x_{j-1}$), for $r\in\{0,1,2\}$. In either case, the three
+squared overlaps take the form
+\[
+ \frac{1}{2}\Bigl(\lvert x_j\rvert^2+\lvert y\rvert^2+2\operatorname{Re}(\omega^{-r}w)\Bigr)
+ \qquad(r=0,1,2),
+\]
+where $w=\overline{x_j}\,x_{j+1}$ when $y=x_{j+1}$ and
+$w=\overline{x_{j-1}}\,x_j$ when $y=x_{j-1}$, so in both cases
+$\lvert w\rvert=\lvert x_j\rvert\lvert y\rvert$. Write $w=\lvert w\rvert e^{i\phi}$.
+Because the phases $\omega^{-r}=e^{-2\pi i r/3}$ ($r=0,1,2$) divide the unit
+circle into three equal arcs of length $2\pi/3$, one of the three choices of
+$r$ brings $\phi-2\pi r/3$ within $\pi/3$ of $0\pmod{2\pi}$, giving
+$\cos(\phi-2\pi r/3)\ge\cos(\pi/3)=1/2$ and hence
+$2\operatorname{Re}(\omega^{-r}w)\ge\lvert x_j\rvert\lvert y\rvert$. Since
+$\lvert x_j\rvert=\sqrt{1-d^2}$, this center yields
+\[
+ h_0(x)\ge\frac{1}{2}\Bigl(1-d^2+\lvert y\rvert^2+\sqrt{1-d^2}\,\lvert y\rvert\Bigr).
+\]
+Using $\lvert y\rvert\ge d/\sqrt{2}$ together with $\sqrt{1-d^2}>\sqrt{15/16}>1/\sqrt{2}$
+(so $\sqrt{1-d^2}/\sqrt{2}>1/2$) and $d^2\le d/4$ on $0\le d\le 1/4$, we obtain
+\[
+ h_0(x)\ge\frac{1}{2}\Bigl(1-d^2+\frac{d^2}{2}+\frac{\sqrt{1-d^2}}{\sqrt{2}}\,d\Bigr)
+ \ge\frac{1}{2}+\frac{1}{2}\Bigl(\frac{d}{2}-\frac{d^2}{2}\Bigr)
+ \ge\frac{1}{2}+\frac{1}{2}\Bigl(\frac{d}{2}-\frac{d}{8}\Bigr)
+ \ge\frac{1}{2}+\frac{d}{8}.
+\]
+On the other hand, $h_\varepsilon(x)\le\tau=1/2+\varepsilon/8$ and
+Lemma~\ref{lem:moments}(c) give $h_0(x)\le\tau+\varepsilon=1/2+\eta$, so
+\[
+ \frac{1}{2}+\frac{d}{8}\le\frac{1}{2}+\eta,
+\]
+which implies $d\le 8\eta=9\varepsilon$. Consequently,
+$\lvert x_j\rvert^2=1-d^2\ge 1-81\varepsilon^2$.
+
+Finally, evaluate the average of the three biased scores
+$\lvert\langle c_{j,r}(\varepsilon),x\rangle\rvert^2$ over $r\in\{0,1,2\}$ for
+this index $j$. Since $\sum_{r=0}^2\omega^{-r}=0$, the cross terms cancel:
+\[
+ \frac{1}{3}\sum_{r=0}^2\lvert\langle c_{j,r}(\varepsilon),x\rangle\rvert^2
+ =\frac{1+\varepsilon}{2}\,\lvert x_j\rvert^2+\frac{1-\varepsilon}{2}\,\lvert x_{j+1}\rvert^2
+ \ge\frac{1+\varepsilon}{2}\bigl(1-81\varepsilon^2\bigr).
+\]
+Substituting $\varepsilon=1/5000$ gives
+\[
+ \frac{1+\varepsilon}{2}\bigl(1-81\varepsilon^2\bigr)
+ =\frac{5001}{10000}\cdot\frac{24999919}{25000000}
+ =\frac{125024594919}{250000000000}
+ >\frac{125006250000}{250000000000}
+ =\frac{20001}{40000}=\tau.
+\]
+Hence at least one $r\in\{0,1,2\}$ satisfies
+$\lvert\langle c_{j,r}(\varepsilon),x\rangle\rvert^2>\tau$, contradicting
+$h_\varepsilon(x)\le\tau$.
+\end{proof}
+% relation-claim-end: borsuk-prop-upper-proof
+
+% relation-claim-begin: borsuk-thm-main-proof
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:proj-geom}(b)--(c), $X\subset\mathcal{H}_1\cong\R^8$ is
+compact of Frobenius diameter $\sqrt{2}$. Corollary~\ref{cor:lower} proves
+$b(X)\ge 9$. Conversely, Proposition~\ref{prop:upper} shows that the nine
+closed caps $C_{jr}$ ($j,r\in\{0,1,2\}$) defined in~\eqref{eq:caps} cover $X$.
+Because $2\tau-1=\varepsilon/4=1/20000>0$, Lemma~\ref{lem:cap-diam} yields
+$\diam(C_{jr})\le\sqrt{2-2/20000^2}<\sqrt{2}$ for every $(j,r)$. Hence
+$b(X)\le 9$, and therefore $b(X)=9$.
+\end{proof}
+% relation-claim-end: borsuk-thm-main-proof
+
+\section{Fixed-Spectrum Unitary Orbits}\label{sec:orbits}
+
+We now extend the nine-piece upper bound to every complete nonscalar
+fixed-spectrum unitary orbit $\mathcal{O}_\lambda\subset\Herm(3)$. The key
+matrix inequality is an exact identity for doubly stochastic matrices shifted
+around the middle eigenvalue $\lambda_2$.
+
+% formal-claim-begin: borsuk-lem-doubly-stoch
+\begin{lemma}[Shifted doubly stochastic trace identity]\label{lem:doubly-stoch}
+Let $\lambda_1\ge\lambda_2\ge\lambda_3$ be real numbers, and put
+$\alpha=\lambda_1-\lambda_2\ge 0$ and $\beta=\lambda_2-\lambda_3\ge 0$. For
+any $3\times 3$ matrix $D=(d_{ab})_{1\le a,b\le 3}$ whose row sums and column
+sums all equal $1$,
+\[
+ \sum_{a,b=1}^3\lambda_a\lambda_b d_{ab}-(2\lambda_1\lambda_3+\lambda_2^2)
+ =\alpha^2 d_{11}+\beta^2 d_{33}+\alpha\beta(1-d_{13})+\alpha\beta(1-d_{31}).
+\]
+\end{lemma}
+% formal-claim-end: borsuk-lem-doubly-stoch
+
+% relation-claim-begin: borsuk-lem-doubly-stoch-proof
+\begin{proof}
+Write $\lambda_a=\lambda_2+\mu_a$, so $\mu_1=\alpha$, $\mu_2=0$, and
+$\mu_3=-\beta$. Expanding $\lambda_a\lambda_b=(\lambda_2+\mu_a)(\lambda_2+\mu_b)$
+and using $\sum_{b=1}^3 d_{ab}=1$, $\sum_{a=1}^3 d_{ab}=1$, and
+$\sum_{a,b=1}^3 d_{ab}=3$ yields
+\begin{align*}
+ \sum_{a,b=1}^3\lambda_a\lambda_b d_{ab}
+ &=3\lambda_2^2+\lambda_2\sum_{a=1}^3\mu_a+\lambda_2\sum_{b=1}^3\mu_b
+  +\sum_{a,b=1}^3\mu_a\mu_b d_{ab} \\
+ &=3\lambda_2^2+2\lambda_2(\alpha-\beta)
+  +\alpha^2 d_{11}+\beta^2 d_{33}-\alpha\beta d_{13}-\alpha\beta d_{31}.
+\end{align*}
+On the other hand,
+\[
+ 2\lambda_1\lambda_3+\lambda_2^2
+ =2(\lambda_2+\alpha)(\lambda_2-\beta)+\lambda_2^2
+ =3\lambda_2^2+2\lambda_2(\alpha-\beta)-2\alpha\beta.
+\]
+Subtracting the second expression from the first gives the stated identity.
+\end{proof}
+% relation-claim-end: borsuk-lem-doubly-stoch-proof
+
+% relation-claim-begin: borsuk-thm-orbit-proof
+\begin{proof}[Proof of Theorem~\ref{thm:orbit}]
+Every $A\in\mathcal{O}_\lambda$ is unitarily similar to
+$\Lambda=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$, so
+$\Tr(A)=\lambda_1+\lambda_2+\lambda_3$ and $\|A\|_F^2=\sum_{a=1}^3\lambda_a^2$.
+Since $\mathcal{O}_\lambda$ is the continuous image of the compact unitary
+group $\mathrm{U}(3)$ under $U\mapsto U\Lambda U^*$, $\mathcal{O}_\lambda$ is
+compact, and the affine hyperplane $\{M\in\Herm(3):\Tr M=\lambda_1+\lambda_2+\lambda_3\}$
+is a translate of $\{M\in\Herm(3):\Tr M=0\}\cong\R^8$ (Lemma~\ref{lem:proj-geom}(a)).
+
+Given any two matrices $A,B\in\mathcal{O}_\lambda$, choose orthonormal
+eigenbases $(u_1,u_2,u_3)$ for $A$ and $(v_1,v_2,v_3)$ for $B$ ordered so that
+$A=\sum_{a=1}^3\lambda_a u_a u_a^*$ and $B=\sum_{b=1}^3\lambda_b v_b v_b^*$.
+Setting $d_{ab}=\lvert\langle u_a,v_b\rangle\rvert^2\in[0,1]$, Parseval's
+identity for orthonormal bases yields $\sum_{b=1}^3 d_{ab}=\|u_a\|_2^2=1$ and
+$\sum_{a=1}^3 d_{ab}=\|v_b\|_2^2=1$. Moreover,
+\[
+ \Tr(AB)=\sum_{a,b=1}^3\lambda_a\lambda_b\Tr(u_a u_a^* v_b v_b^*)
+ =\sum_{a,b=1}^3\lambda_a\lambda_b d_{ab}.
+\]
+Because $2(\lambda_1^2+\lambda_2^2+\lambda_3^2)-2(2\lambda_1\lambda_3+\lambda_2^2)=2(\lambda_1-\lambda_3)^2$,
+Lemma~\ref{lem:doubly-stoch} gives
+\begin{equation}\label{eq:orbit-dist}
+ \|A-B\|_F^2=2\sum_{a=1}^3\lambda_a^2-2\Tr(AB)
+ =2(\lambda_1-\lambda_3)^2-2\Bigl(\alpha^2 d_{11}+\beta^2 d_{33}+\alpha\beta(1-d_{13})+\alpha\beta(1-d_{31})\Bigr),
+\end{equation}
+where $\alpha=\lambda_1-\lambda_2\ge 0$ and $\beta=\lambda_2-\lambda_3\ge 0$.
+Since $0\le d_{ab}\le 1$, every term inside the parentheses is nonnegative, so
+$\|A-B\|_F\le\sqrt{2}(\lambda_1-\lambda_3)$. Equality is achieved by taking
+$A=\sum_{a=1}^3\lambda_a e_{a-1}e_{a-1}^*$ and
+$B=\lambda_1 e_2 e_2^*+\lambda_2 e_1 e_1^*+\lambda_3 e_0 e_0^*$ (for which
+$d_{13}=d_{22}=d_{31}=1$ and all other $d_{ab}=0$), proving
+$\diam(\mathcal{O}_\lambda)=\sqrt{2}(\lambda_1-\lambda_3)$.
+
+(a) Suppose first that $\lambda_1>\lambda_2=\lambda_3$. Since
+$u_1 u_1^*+u_2 u_2^*+u_3 u_3^*=I_3$, every $A\in\mathcal{O}_\lambda$ has the
+form $A=\lambda_2 I_3+(\lambda_1-\lambda_2)P_{u_1}$, so the map
+$T_+(P_x)=\lambda_2 I_3+(\lambda_1-\lambda_2)P_x$ maps $X$ bijectively onto
+$\mathcal{O}_\lambda$ and scales Frobenius distances by
+$\lambda_1-\lambda_2=\lambda_1-\lambda_3>0$. Similarly, when
+$\lambda_1=\lambda_2>\lambda_3$, every $A\in\mathcal{O}_\lambda$ has the form
+$A=\lambda_1 I_3-(\lambda_1-\lambda_3)P_{u_3}$, so
+$T_-(P_x)=\lambda_1 I_3-(\lambda_1-\lambda_3)P_x$ is a Frobenius similarity
+of ratio $\lambda_1-\lambda_3>0$ from $X$ onto $\mathcal{O}_\lambda$. Because
+Borsuk numbers are invariant under similarities, Theorem~\ref{thm:main} gives
+$b(\mathcal{O}_\lambda)=b(X)=9$.
+
+(b) Suppose now that $\lambda_1>\lambda_2>\lambda_3$, so $\alpha=\lambda_1-\lambda_2>0$.
+For any $A=U\Lambda U^*\in\mathcal{O}_\lambda$ with columns $u_1,u_2,u_3$ of
+$U\in\mathrm{U}(3)$, the polynomial
+$p(t)=\frac{(t-\lambda_2)(t-\lambda_3)}{(\lambda_1-\lambda_2)(\lambda_1-\lambda_3)}$
+satisfies $p(\lambda_1)=1$ and $p(\lambda_2)=p(\lambda_3)=0$, hence
+\[
+ P_1(A)=p(A)=U\operatorname{diag}(1,0,0)U^*=u_1 u_1^*=P_{u_1}\in X.
+\]
+Using the nine closed caps $C_{jr}$ of Theorem~\ref{thm:main}, define
+\[
+ K_{jr}=\{A\in\mathcal{O}_\lambda : P_1(A)\in C_{jr}\}\qquad(j,r\in\{0,1,2\}).
+\]
+Because $P_1$ is continuous and the caps $C_{jr}$ are closed and cover $X$,
+the nine sets $K_{jr}$ are closed and cover $\mathcal{O}_\lambda$. For any
+$A,B\in K_{jr}$ with ordered orthonormal eigenbases $(u_a)$ and $(v_b)$, we
+have $P_{u_1}=P_1(A)\in C_{jr}$ and $P_{v_1}=P_1(B)\in C_{jr}$. By
+Lemma~\ref{lem:cap-diam} applied at $\tau=1/2+\varepsilon/8=20001/40000$,
+$d_{11}=\lvert\langle u_1,v_1\rangle\rvert^2\ge(2\tau-1)^2=1/20000^2$.
+Substituting this into~\eqref{eq:orbit-dist} and dropping the remaining
+nonnegative terms yields
+\[
+ \|A-B\|_F^2\le 2(\lambda_1-\lambda_3)^2-2\alpha^2 d_{11}
+ \le 2(\lambda_1-\lambda_3)^2-\frac{2(\lambda_1-\lambda_2)^2}{20000^2},
+\]
+and taking square roots proves $\diam(K_{jr})<\sqrt{2}(\lambda_1-\lambda_3)$
+for every $(j,r)$, whence $b(\mathcal{O}_\lambda)\le 9$.
+\end{proof}
+% relation-claim-end: borsuk-thm-orbit-proof
+
+\section{Historical Context and Formal Verification}\label{sec:history}
+
+\subsection{Literature and attribution}\label{sec:literature}
+
+Table~\ref{tab:literature} summarizes the prior work on which this paper builds
+and records the exact attribution of each component.
+
+\begin{table}[ht]
+\centering
+\caption{Prior contributions and relation to Theorems~\ref{thm:main} and~\ref{thm:orbit} and Proposition~\ref{prop:hesse-fail}.}
+\label{tab:literature}
+\small
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.29\textwidth} >{\raggedright\arraybackslash}p{0.66\textwidth} @{}}
+\toprule
+Source & Relation to the present result \\
+\midrule
+Borsuk (1933) \cite[Satz~II, p.~190]{Borsuk1933} &
+Introduces the Borsuk--Ulam theorem and poses the covering question $b(Y)\le d+1$ for bounded subsets $Y\subset\R^d$. \\
+\addlinespace
+Kahn--Kalai (1993) \cite{KahnKalai1993}; Bondarenko (2014) \cite{Bondarenko2014}; Jenrich--Brouwer (2014) \cite{JenrichBrouwer2014}; Grinsztajn (2026) \cite{Grinsztajn2026} &
+Disprove Borsuk's conjecture in high dimensions. The listed finite constructions reach dimensions $65$ and $64$ with two-distance sets and dimension $63$ with a three-distance set. \\
+\addlinespace
+Conway--Hardin--Sloane (1996) \cite[\S5, Theorem~2]{ConwayHardinSloane1996}; Kalai (2015) \cite[\S2.3]{Kalai2015} &
+Develop the isometric rank-one projector embedding $x\mapsto xx^*$ into trace-one symmetric matrices with the Frobenius metric. \\
+\addlinespace
+Hesse (1844) \cite{Hesse1844}; Renes et al.\ (2004) \cite{RenesBlumeKohoutScottCaves2004}; Zauner (2011) \cite{Zauner2011}; Hughston--Salamon (2016) \cite[Proposition~3.3]{HughstonSalamon2016} &
+Connect the classical Hesse configuration with equiangular lines in $\CP^2$ and classify such configurations. The nine-cap construction biases the plus-sign midpoint orbit of $[0,1,1]^T$ described by Hughston and Salamon. \\
+\addlinespace
+OpenAI (23 September 2026) \cite[Theorem~1.1, \S\S2--3]{OpenAI2026BorsukNine} &
+Proves that the compact set of rank-one orthogonal projectors on $\R^4$ cannot be covered by $10$ smaller-diameter subsets in dimension $9$; Sections~2--3 supply the partition-of-unity reduction and sphere-averaged positive/negative spectral odd map adapted to $\Herm(3)$ in Section~\ref{sec:lower}. \\
+\addlinespace
+acprk (10 October 2026) \cite{Acprk2026Borsuk} &
+Formulates the $\CP^2$ projector problem in $\mathcal{H}_1\cong\R^8$, tests the nine-cell Hesse Voronoi partition numerically, and predicts $b(X)\le 9$; Proposition~\ref{prop:hesse-fail} shows that the unperturbed Hesse Voronoi cells have diameter $\sqrt{2}$, while Theorem~\ref{thm:main} supplies the exact proof $b(X)=9$. \\
+\addlinespace
+Tolmachev (November 2026) \cite{Tolmachev2026} &
+Establishes $b(Y)\le 89$ for every bounded set $Y\subset\R^8$ of positive diameter. The general eight-dimensional Borsuk conjecture remains open. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Lean~4 formalization and verification status}\label{sec:lean}
+
+The Lean~4 source and verification policies are available in the
+\href{https://github.com/crabsatellite/borsuk-number-complex-projective-plane/tree/df10a69de73d6096cea0226d450c7e512f9bdcf4}{repository at the verified proof commit \texttt{df10a69}}.
+The proof uses Lean~\texttt{v4.34.1}.
+Signed receipts record source replay under \texttt{--trust=0} and
+\texttt{leanchecker --fresh}. The full proof has zero custom axioms, zero
+\texttt{sorry}s, and zero reference gates. Its axiom audit allows Lean's
+standard \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+
+The main module proves the exact Borsuk number for the matrix projector set
+(\nolinkurl{BorsukCP2.borsukNumber_projectorSet_eq_nine}) and its isometric
+image in $\R^8$
+(\nolinkurl{BorsukCP2.euclidean_eight_projectorSet_borsukNumber_eq_nine}).
+The full verification also
+checks compactness, diameter, the nine explicit caps with their numerical
+diameter bound, and the lower bound excluding covers with at most eight
+parts. The lower bound uses a kernel-checked Borsuk--Ulam bridge from the
+odd-sphere dimension theorem of OpenAI's vendored Lean development~\cite{OpenAI2026BorsukNine}.
+
+For Theorem~\ref{thm:orbit}, the main module verifies the existence of a
+nine-piece cover of strictly smaller diameter for each complete nonscalar
+fixed-spectrum orbit. It verifies equality of the Borsuk number to nine for
+orbits with exactly two distinct eigenvalues. For
+Proposition~\ref{prop:hesse-fail}, it verifies that the strict and closed
+Voronoi cells of the representative center $h_{00}$ each have diameter
+$\sqrt{2}$. The manuscript argument extends the representative case to the
+other centers by symmetry.
+
+The five modules for the local construction and the reduction to
+Borsuk--Ulam were replayed separately in a Mathlib-only environment.
+The exact audited declarations and toolchain pins are listed in
+\href{https://github.com/crabsatellite/borsuk-number-complex-projective-plane/blob/df10a69de73d6096cea0226d450c7e512f9bdcf4/FORMALIZATION_BOUNDARY_REPORT.md}{the verification report}.
+
+\section*{AI assistance}
+
+The author used a local implementation of the Proof Engine framework for
+AI-assisted mathematical research. OpenAI Codex and Google Antigravity
+assisted with checking arguments and developing the Lean formalization.
+Google Antigravity also assisted with exposition and manuscript editing.
+The framework and research method are described in \emph{Proof Engine
+Infrastructure}~\cite{LiProofEngine2026} and \emph{Proof Engine
+2.0}~\cite{LiProofEngineTwo2026}. The author assumes full responsibility
+for the definitions, statements, proofs, citations, code, and exposition.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

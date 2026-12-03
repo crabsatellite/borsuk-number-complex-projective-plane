@@ -1,12 +1,25 @@
+<!-- AUTOGEN:research-state START -->
+## Current research status / 当前研究状态
+
+Generated from the strategy registry. This block is authoritative for current
+state; dated project notes and receipts below retain their historical scope.
+
+- `borsuk-number-complex-projective-plane`: current research stage **kernel-only**; public edition **not-public**; SSRN **not-recorded** (—).
+
+See `RESEARCH_STATUS.json` for identifiers and next actions. Do not edit this block.
+<!-- AUTOGEN:research-state END -->
+
 # The Borsuk Number of the Complex Projective Plane Projector Set
 
-Lean 4 formalization and kernel-checked verification package for the paper determining the exact Borsuk number of the rank-1 orthogonal projector manifold $\mathcal{P}_1(\mathbb{C}^3) \cong \mathbb{C}P^2$:
+Alex Chengyu Li's paper and Kernel-Only Lean 4 formalization determine the exact Borsuk number of the rank-one orthogonal projector set $\mathcal{P}_1(\mathbb{C}^3) \cong \mathbb{C}P^2$ under the Frobenius metric $d_F(P,Q)=\|P-Q\|_F$.
 
 $$
-a\!\left(\mathcal{P}_1(\mathbb{C}^3)\right) = 9,
+b\!\left(\mathcal{P}_1(\mathbb{C}^3)\right) = 9.
 $$
 
-under the Frobenius (Hilbert–Schmidt) metric $d_F(P, Q) = \|P - Q\|_F$, together with the Euclidean $\mathbb{R}^8$ model $\mathcal{P}_1^{\mathbb{R}^8}$, exact unitary-orbit extensions for Hermitian spectra $\operatorname{diag}(\lambda_1, \lambda_2, \lambda_3)$, and the verification that the 9-point ACPRK Voronoi cell has diameter $\sqrt{2}$.
+The projector set embeds isometrically in $\mathbb{R}^8$. The universal covering assertion for arbitrary bounded sets in $\mathbb{R}^8$ remains open.
+
+[Paper (PDF)](Borsuk-Number-Complex-Projective-Plane.pdf) · [LaTeX source](paper.tex) · [Bibliography](references.bib) · [Verified Lean source at `df10a69`](https://github.com/crabsatellite/borsuk-number-complex-projective-plane/tree/df10a69de73d6096cea0226d450c7e512f9bdcf4)
 
 ## Formalized Results
 
@@ -15,9 +28,9 @@ under the Frobenius (Hilbert–Schmidt) metric $d_F(P, Q) = \|P - Q\|_F$, togeth
 2. **Explicit 9-piece upper bound ([BorsukCP2UpperBound.lean](BorsukCP2UpperBound.lean)):**
    Nine explicit perturbed closed Frobenius caps centered at `capCenter epsParam j r` ($j, r \in \operatorname{Fin} 3$, $\varepsilon = 1/5000$, threshold $\tau = 1/2 + \varepsilon/8$) cover $\mathcal{P}_1(\mathbb{C}^3)$, each with diameter $\le \sqrt{2 - 2/20000^2} < \sqrt{2}$.
 3. **Unitary-orbit extensions ([BorsukCP2UnitaryOrbit.lean](BorsukCP2UnitaryOrbit.lean)):**
-   Every Hermitian unitary orbit $\mathcal{O}_\lambda$ admits a 9-piece small-diameter cover, and for two-eigenvalue orbits ($\lambda_1, \lambda_2, \lambda_3$ taking exactly two distinct values) its Borsuk number is strictly $9$.
-4. **ACPRK Voronoi cell counterexample ([BorsukCP2VoronoiCounterexample.lean](BorsukCP2VoronoiCounterexample.lean)):**
-   Both the strict and closed Voronoi cells centered at `acprkCenter 0 0` (among the 9 Hesse SIC centers generated from $(0, 1, -1)/\sqrt{2}$) have Frobenius diameter equal to $\sqrt{2}$, explaining why metric Voronoi cells alone cannot yield an upper bound strictly below $\sqrt{2}$.
+   Every complete nonscalar fixed-spectrum unitary orbit of Hermitian $3\times 3$ matrices admits a nine-piece cover of strictly smaller diameter. Orbits with exactly two distinct eigenvalues have Borsuk number nine.
+4. **Hesse Voronoi diameter ([BorsukCP2VoronoiCounterexample.lean](BorsukCP2VoronoiCounterexample.lean)):**
+   The strict and closed Voronoi cells at the representative Hesse center `acprkCenter 0 0` both have Frobenius diameter $\sqrt{2}$. These cells belong to the nine-center configuration used in the numerical experiments of `acprk`.
 5. **Spectral lower bound ([BorsukCP2HermitianLowerBound.lean](BorsukCP2HermitianLowerBound.lean)):**
    Via a metric partition of unity, homogeneous lift $\Phi_\varphi$, uniform $S^5$ quadratic expectation $G(B) = 3\,\mathbb{E}_{z \in S^5}[\Phi_\varphi(B^{1/2}z)]$, and continuous functional calculus splitting $H(A) = G(A^+) - G(A^-)$ on $3 \times 3$ Hermitian matrices $\cong \mathbb{R}^9$, any cover of size $\le 8$ contradicts the classical $S^8 \to \mathbb{R}^8$ Borsuk–Ulam theorem (`BorsukUlamNineEightStatement`).
 6. **Unconditional end-to-end assembly ([BorsukCP2Main.lean](BorsukCP2Main.lean)):**
@@ -31,7 +44,7 @@ under the Frobenius (Hilbert–Schmidt) metric $d_F(P, Q) = \|P - Q\|_F$, togeth
 | **Vendored Borsuk–Ulam library** | `OAI/Geometry/Borsuk/**/*.lean` (`31` files, recorded in [oai-borsuk-upstream-manifest.json](oai-borsuk-upstream-manifest.json)) | Upstream `openai/math` (`3344da59991ed94f9ba711217b29c1d760badfa6`, Apache-2.0) | `[propext, Classical.choice, Quot.sound]` |
 | **Unconditional endpoint bundle** | [BorsukCP2Main.lean](BorsukCP2Main.lean) (`9` `#print axioms` theorems) | Yes (`OAI.Geometry.Borsuk.Simplicial.UnitRadial`) | `[propext, Classical.choice, Quot.sound]` |
 
-See [FORMALIZATION_BOUNDARY_REPORT.md](FORMALIZATION_BOUNDARY_REPORT.md) for the complete trust-boundary audit, SHA-256 toolchain pins, and axiom-free scope inventory.
+The trust-boundary audit lists the exact checked declarations, allowed standard axioms, and SHA-256 toolchain pins. [Formalization report](FORMALIZATION_BOUNDARY_REPORT.md)
 
 ## Building & Verifying
 
@@ -50,6 +63,7 @@ Signed host verification receipts follow the Paper Infrastructure receipt protoc
 
 ## License & Citation
 
-- **Local formalization & verification scripts:** [MIT License](LICENSE).
-- **Vendored `OAI/Geometry/Borsuk/**` modules:** Apache License 2.0 (see [NOTICE](NOTICE) and [oai-borsuk-upstream-manifest.json](oai-borsuk-upstream-manifest.json)).
-- **Citation:** See [CITATION.cff](CITATION.cff).
+- The manuscript PDF, LaTeX source, and bibliography are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- The original formalization and verification scripts are licensed under [MIT](LICENSE).
+- The vendored `OAI/Geometry/Borsuk/**` modules are licensed under the [Apache License 2.0](LICENSE-APACHE-2.0). [NOTICE](NOTICE) · [Upstream manifest](oai-borsuk-upstream-manifest.json)
+- [Citation metadata](CITATION.cff)

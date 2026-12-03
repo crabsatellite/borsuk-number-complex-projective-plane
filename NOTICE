@@ -14,8 +14,8 @@ This repository contains:
    reproduced unmodified from `openai/math` at commit
    `3344da59991ed94f9ba711217b29c1d760badfa6`:
    https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Geometry/Borsuk
-   Released under the Apache License, Version 2.0:
-   https://www.apache.org/licenses/LICENSE-2.0
+   Released under the Apache License, Version 2.0. See LICENSE-APACHE-2.0
+   for the verbatim upstream license text.
 
 This product depends on (without bundling) Lean 4
 (https://github.com/leanprover/lean4, Apache-2.0) and mathlib4
