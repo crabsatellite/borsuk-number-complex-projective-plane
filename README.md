@@ -4,7 +4,7 @@
 Generated from the strategy registry. This block is authoritative for current
 state; dated project notes and receipts below retain their historical scope.
 
-- `borsuk-number-complex-projective-plane`: current research stage **kernel-only**; public edition **not-public**; SSRN **not-recorded** (—).
+- `borsuk-number-complex-projective-plane`: current research stage **kernel-only**; public edition **kernel-only**; SSRN **not-recorded** (—).
 
 See `RESEARCH_STATUS.json` for identifiers and next actions. Do not edit this block.
 <!-- AUTOGEN:research-state END -->
